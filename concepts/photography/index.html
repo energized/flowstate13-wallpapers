@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mira Lenz Photography · Austin, Texas</title>
+<meta name="description" content="Portrait, wedding, landscape and tilt-shift photography by Mira Lenz in Austin, Texas. A concept site designed and built by Flowstate13.">
+<meta name="theme-color" content="#15131c">
+<meta property="og:title" content="Mira Lenz Photography">
+<meta property="og:description" content="Portraits, weddings, landscapes and tilt-shift. A concept site by Flowstate13.">
+<meta property="og:image" content="img/hero-1600.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-1600.webp" fetchpriority="high">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%2315131c' stroke='%23ffb347' stroke-width='3'/%3E%3Cpath d='M32 10 46 28H18zM54 32 36 46V18zM32 54 18 36h28zM10 32l18-14v28z' fill='none' stroke='%23ece7df' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#15131c; --ink2:#1d1a27; --ink3:#272334;
+  --paper:#ece7df; --fog:#a29db0; --dim:#6f6a7e;
+  --amber:#ffb347; --violet:#8b6cff; --teal:#3fd8c8;
+  --sheet:#e6e2da; --sheet-ink:#1c1a22; --grease:#d7302a;
+  --line:rgba(236,231,223,.14); --line2:rgba(236,231,223,.28);
+  --wide:"Archivo",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --pad:clamp(20px,4.4vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--paper);font-family:var(--wide);font-variation-settings:"wdth" 100;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--amber);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:700}
+.skip:focus{left:8px}
+.wrap{width:min(1320px,100%);margin:0 auto;padding:0 var(--pad)}
+.readout{font-variation-settings:"wdth" 68;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.sc{background:rgba(21,19,28,.72);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.mark{display:flex;align-items:center;gap:12px;font-variation-settings:"wdth" 125;font-weight:500;font-size:17px;letter-spacing:.04em}
+.mark .ap{width:30px;height:30px}
+.links{display:flex;align-items:center;gap:6px}
+.links a{padding:9px 14px;border-radius:999px;font-size:15px;color:#d6d1dc;transition:color .2s,background .2s}
+.links a:hover{color:#fff;background:rgba(236,231,223,.08)}
+.links a.btn{color:var(--ink);background:var(--paper);padding:10px 18px}.links a.btn:hover{background:#fff;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:600;font-size:15px;transition:transform .25s var(--ease),box-shadow .25s,background .25s;box-shadow:0 10px 30px -12px rgba(255,179,71,.5)}
+.btn:hover{transform:translateY(-2px);background:#fff;box-shadow:0 16px 36px -12px rgba(255,179,71,.65)}
+.btn.ghost{background:rgba(236,231,223,.06);color:var(--paper);border:1px solid var(--line2);box-shadow:none;backdrop-filter:blur(10px)}
+.btn.ghost:hover{background:rgba(236,231,223,.14)}
+.btn.sm{padding:10px 18px;font-size:14px}
+.burger{display:none;width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center;border:1px solid var(--line2)}
+.mob{display:none}
+@media(max-width:860px){
+  .links{display:none}.burger{display:inline-flex}
+  .mob{display:flex;flex-direction:column;gap:4px;position:fixed;inset:76px 12px auto;z-index:39;padding:14px;border-radius:20px;background:rgba(29,26,39,.96);backdrop-filter:blur(18px);border:1px solid var(--line);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.3s var(--ease)}
+  .mob.open{transform:none;opacity:1;pointer-events:auto}
+  .mob a{padding:14px 16px;border-radius:12px;font-size:17px}.mob a:hover{background:rgba(236,231,223,.07)}
+  .mob .btn{justify-content:center;margin-top:6px}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;isolation:isolate}
+.hero .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero .soft{filter:blur(calc(var(--hb,5) * 1px)) saturate(.95);transform:scale(1.04)}
+.hero .sharp{-webkit-mask-image:radial-gradient(circle var(--fr,320px) at var(--fx,66%) var(--fy,30%),#000 35%,transparent 100%);mask-image:radial-gradient(circle var(--fr,320px) at var(--fx,66%) var(--fy,30%),#000 35%,transparent 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,19,28,.55) 0%,rgba(21,19,28,0) 24%,rgba(21,19,28,0) 52%,rgba(21,19,28,.9) 100%);pointer-events:none}
+.vf{position:absolute;inset:clamp(14px,2.6vw,34px);pointer-events:none;z-index:2}
+.vf i{position:absolute;width:34px;height:34px;border:1.5px solid rgba(236,231,223,.7)}
+.vf i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.vf i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.vf i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.vf i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.af{position:absolute;left:var(--fx,66%);top:var(--fy,30%);width:92px;height:64px;translate:-50% -50%;z-index:3;pointer-events:none;transition:opacity .4s}
+.af b{position:absolute;width:14px;height:14px;border:1.5px solid rgba(236,231,223,.85);transition:border-color .25s,inset .35s var(--ease)}
+.af b:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}.af b:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.af b:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}.af b:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.af.lock b{border-color:var(--amber)}
+.af.lock b:nth-child(1){top:6px;left:8px}.af.lock b:nth-child(2){top:6px;right:8px}.af.lock b:nth-child(3){bottom:6px;left:8px}.af.lock b:nth-child(4){bottom:6px;right:8px}
+.af span{position:absolute;left:50%;top:calc(100% + 10px);translate:-50% 0;font-size:12px;white-space:nowrap;color:var(--amber);opacity:0;transition:opacity .3s}
+.af.lock span{opacity:1}
+.hero-copy{position:absolute;z-index:4;left:0;right:0;bottom:clamp(76px,10vh,120px)}
+.hero-copy .wrap{display:flex;flex-direction:column;gap:26px}
+.wordmark{font-variation-settings:"wdth" 125;font-weight:200;font-size:clamp(64px,13.4vw,212px);line-height:.86;letter-spacing:-.035em;margin-left:-.05em;text-shadow:0 10px 60px rgba(0,0,0,.35)}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:28px 40px;flex-wrap:wrap}
+.hero-row p{max-width:30em;font-size:clamp(17px,1.5vw,20px);color:#e2dde6;line-height:1.55}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hint{position:absolute;z-index:4;right:var(--pad);top:104px;display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(236,231,223,.75);padding:8px 14px;border-radius:999px;background:rgba(21,19,28,.35);backdrop-filter:blur(8px);border:1px solid var(--line)}
+.hint .svg{width:16px;height:16px;color:var(--amber)}
+@media(hover:none){.hint{display:none}}
+
+/* intro / viewfinder */
+.intro .hero-copy,.intro .nav,.intro .hint,.intro .evf{opacity:0}
+.reveal .hero-copy .wordmark{animation:rise 1.1s var(--ease) both}
+.reveal .hero-copy .hero-row{animation:rise 1.1s .14s var(--ease) both}
+.reveal .nav,.reveal .hint{animation:fade .9s .3s both}
+.reveal .evf{animation:fade .9s .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(40px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+#intro{position:fixed;inset:0;z-index:90;pointer-events:none}
+#intro .chrome{position:absolute;inset:0;transition:opacity .3s}
+#intro .grid3{position:absolute;inset:0;background:
+  linear-gradient(90deg,transparent calc(33.333% - .5px),rgba(236,231,223,.18) 33.333%,transparent calc(33.333% + .5px),transparent calc(66.666% - .5px),rgba(236,231,223,.18) 66.666%,transparent calc(66.666% + .5px)),
+  linear-gradient(0deg,transparent calc(33.333% - .5px),rgba(236,231,223,.18) 33.333%,transparent calc(33.333% + .5px),transparent calc(66.666% - .5px),rgba(236,231,223,.18) 66.666%,transparent calc(66.666% + .5px))}
+#intro .bar{position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);display:flex;align-items:center;justify-content:center;gap:clamp(16px,3.4vw,46px);font-size:clamp(14px,1.4vw,19px);color:#f2eee8}
+#intro .bar .on{color:var(--amber)}
+#intro .scale{position:absolute;left:50%;top:clamp(80px,12vh,120px);translate:-50% 0;width:min(520px,80vw);height:40px}
+#intro .scale svg{width:100%;height:100%;overflow:visible}
+#intro .scale text{fill:#f2eee8;font:500 12px var(--wide);font-variation-settings:"wdth" 68}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro .skipi{position:absolute;right:20px;top:20px;pointer-events:auto;padding:9px 16px;border-radius:999px;font-size:13px;background:rgba(0,0,0,.4);border:1px solid var(--line2);backdrop-filter:blur(8px)}
+#intro .rec{position:absolute;left:24px;top:24px;display:flex;align-items:center;gap:8px;font-size:14px}
+#intro .rec i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber);opacity:0;transition:opacity .2s}
+#intro.ok .rec i{opacity:1}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.sec{padding:clamp(90px,12vw,170px) 0}
+.h2{font-variation-settings:"wdth" 118;font-weight:300;font-size:clamp(40px,6vw,86px);line-height:.98;letter-spacing:-.03em}
+.lead{font-size:clamp(17px,1.4vw,19px);color:#c9c4d2;max-width:34em}
+.kicker{font-size:14px;color:var(--fog);display:flex;align-items:center;gap:10px}
+.kicker .svg{width:18px;height:18px;color:var(--amber)}
+
+/* work */
+.work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px 60px;flex-wrap:wrap;margin-bottom:44px}
+.work-head > div:first-child{display:flex;flex-direction:column;gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:640px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--line2);font-size:14px;color:#d9d4de;transition:background .25s,border-color .25s,color .25s}
+.chip .svg{width:16px;height:16px;color:var(--fog);transition:color .25s}
+.chip:hover{border-color:var(--paper);color:#fff}
+.chip[aria-pressed="true"]{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.chip[aria-pressed="true"] .svg{color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(52px,5.6vw,80px);gap:clamp(10px,1.3vw,18px)}
+.ph{position:relative;margin:0;border-radius:6px;overflow:hidden;background:var(--ink2);cursor:zoom-in;--rb:0;--off:0}
+.ph img{width:100%;height:100%;object-fit:cover;filter:blur(calc(var(--rb) * 1px + var(--off) * 12px)) grayscale(calc(var(--off) * .7)) brightness(calc(1 - var(--off) * .45));transform:scale(calc(1.02 + var(--off) * .04));transition:filter .6s var(--ease),transform 1.2s var(--ease)}
+.ph:hover img{transform:scale(1.045)}
+.ph.off{cursor:default}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;background:linear-gradient(0deg,rgba(13,11,18,.82),transparent);font-size:14px;opacity:0;transform:translateY(6px);transition:.35s var(--ease)}
+.ph figcaption small{font-size:12.5px;color:#cfcad6}
+.ph:hover figcaption,.ph:focus-visible figcaption{opacity:1;transform:none}
+.ph.off figcaption{opacity:0!important}
+.ph::after{content:"";position:absolute;inset:10px;border:1.5px solid var(--amber);border-radius:3px;opacity:0;transform:scale(1.04);transition:.35s var(--ease);pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) top left/22px 22px no-repeat,linear-gradient(#000 0 0) top right/22px 22px no-repeat,linear-gradient(#000 0 0) bottom left/22px 22px no-repeat,linear-gradient(#000 0 0) bottom right/22px 22px no-repeat;mask:linear-gradient(#000 0 0) top left/22px 22px no-repeat,linear-gradient(#000 0 0) top right/22px 22px no-repeat,linear-gradient(#000 0 0) bottom left/22px 22px no-repeat,linear-gradient(#000 0 0) bottom right/22px 22px no-repeat}
+.ph:hover::after,.ph:focus-visible::after{opacity:1;transform:none}
+.ph.off::after{opacity:0!important}
+.g-portrait{grid-column:1/6;grid-row:1/9}
+.g-fox{grid-column:6/13;grid-row:1/5}
+.g-stairs{grid-column:6/9;grid-row:5/9}
+.g-still{grid-column:9/13;grid-row:5/9}
+.g-wedding{grid-column:1/9;grid-row:9/14}
+.g-astro{grid-column:9/13;grid-row:9/17}
+.g-note{grid-column:2/9;grid-row:14/17;display:flex;align-items:center;cursor:default}
+.g-street{grid-column:1/6;grid-row:17/25}
+.g-harbor{grid-column:6/13;grid-row:17/22}
+.g-city{grid-column:6/10;grid-row:22/25}
+.g-aerial{grid-column:10/13;grid-row:22/25}
+.g-note p{font-variation-settings:"wdth" 110;font-weight:300;font-size:clamp(20px,2.2vw,30px);line-height:1.3;color:#d8d3df;max-width:26em}
+@media(max-width:860px){
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:auto;grid-auto-flow:dense}
+  .gallery > *{grid-column:auto!important;grid-row:auto!important;aspect-ratio:4/5}
+  .g-fox,.g-wedding,.g-harbor,.g-note{grid-column:1/-1!important;aspect-ratio:3/2!important}
+  .g-note{aspect-ratio:auto!important;padding:10px 0}
+}
+
+/* tilt-shift studio */
+.tilt{background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%)}
+.tilt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:clamp(30px,4vw,64px);align-items:center}
+@media(max-width:960px){.tilt-grid{grid-template-columns:1fr}}
+.stage{position:relative;aspect-ratio:3/2;border-radius:10px;overflow:hidden;background:#000;touch-action:none;cursor:ns-resize;box-shadow:0 40px 80px -40px rgba(0,0,0,.8),0 0 0 1px var(--line)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.stage .tb{filter:blur(var(--tblur,9px)) saturate(1.25);transform:scale(1.05)}
+.stage .ts{filter:saturate(var(--tsat,1.25)) contrast(1.06);-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--ty) - var(--tw) - var(--tf)),#000 calc(var(--ty) - var(--tw)),#000 calc(var(--ty) + var(--tw)),transparent calc(var(--ty) + var(--tw) + var(--tf)));mask-image:linear-gradient(180deg,transparent calc(var(--ty) - var(--tw) - var(--tf)),#000 calc(var(--ty) - var(--tw)),#000 calc(var(--ty) + var(--tw)),transparent calc(var(--ty) + var(--tw) + var(--tf)))}
+.stage.raw .tb{filter:none;transform:none}.stage.raw .ts{-webkit-mask-image:none;mask-image:none;filter:none}
+.band{position:absolute;left:0;right:0;top:var(--ty);height:calc(var(--tw) * 2);translate:0 -50%;pointer-events:none;transition:opacity .3s}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;border-top:1px dashed rgba(255,179,71,.85)}
+.band::before{top:0}.band::after{bottom:0}
+.band .grip{position:absolute;right:16px;top:50%;translate:0 -50%;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(21,19,28,.7);backdrop-filter:blur(10px);font-size:13px;color:var(--paper);border:1px solid rgba(255,179,71,.6);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.band .grip .svg{width:16px;height:16px;color:var(--amber)}
+.stage.raw .band{opacity:0}
+.stage:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.panel{display:flex;flex-direction:column;gap:26px}
+.seg{display:flex;padding:5px;border-radius:999px;background:rgba(236,231,223,.06);border:1px solid var(--line)}
+.seg button{flex:1;padding:10px 14px;border-radius:999px;font-size:14px;color:#cfcad6;transition:.25s}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);font-weight:600}
+.ctrl{display:flex;flex-direction:column;gap:10px}
+.ctrl label{display:flex;justify-content:space-between;font-size:14px;color:#cfcad6}
+.ctrl output{color:var(--amber)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--amber) var(--p,50%),rgba(236,231,223,.18) var(--p,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(236,231,223,.18)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--amber)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--paper);border:4px solid var(--ink);box-shadow:0 0 0 1.5px var(--amber);transition:transform .2s}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--paper);border:4px solid var(--ink);box-shadow:0 0 0 1.5px var(--amber)}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.15)}
+.compare{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(236,231,223,.05);border:1px solid var(--line);font-size:14px;color:#cfcad6}
+.switch{position:relative;width:46px;height:26px;border-radius:999px;background:rgba(236,231,223,.18);transition:.25s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:.25s var(--ease)}
+.switch[aria-checked="true"]{background:var(--amber)}.switch[aria-checked="true"]::after{left:23px;background:var(--ink)}
+.tipp{display:flex;gap:12px;font-size:14px;color:#bdb8c8;line-height:1.55}
+.tipp .svg{color:var(--teal);margin-top:2px}
+
+/* contact sheet / process */
+.sheet{background:var(--sheet);color:var(--sheet-ink)}
+.sheet .lead{color:#4a4655}
+.sheet .kicker{color:#6c6878}
+.sheet .h2{color:var(--sheet-ink)}
+.strip{margin-top:56px;background:#141217;padding:30px 0;border-radius:4px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);position:relative;overflow:hidden;--hole:repeating-linear-gradient(90deg,transparent 0 10px,#e6e2da 10px 22px,transparent 22px 34px)}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:10px;background:var(--hole);background-size:34px 10px;opacity:.9;border-radius:2px}
+.strip::before{top:10px}.strip::after{bottom:10px}
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 16px}
+.frame{display:flex;flex-direction:column;gap:12px}
+.frame .shot{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:2px}
+.frame .shot img{width:100%;height:100%;object-fit:cover}
+.frame .edge{display:flex;justify-content:space-between;font-size:12px;color:#f1a33a;opacity:.9}
+.frame svg.mark{position:absolute;inset:-8% -6%;width:112%;height:116%;overflow:visible;pointer-events:none}
+.frame svg.mark path{fill:none;stroke:var(--grease);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.4s var(--ease) .3s}
+.sheet.in svg.mark path{stroke-dashoffset:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 16px;margin-top:30px}
+.step h3{font-variation-settings:"wdth" 112;font-weight:500;font-size:21px;margin-bottom:6px;display:flex;align-items:baseline;gap:10px}
+.step h3 span{font-variation-settings:"wdth" 68;font-size:14px;color:var(--grease);font-weight:600}
+.step p{font-size:15px;color:#4a4655;line-height:1.55}
+@media(max-width:860px){.strip{padding:34px 0}.frames{grid-template-columns:1fr 1fr;gap:22px 12px;padding:0 12px}.steps{grid-template-columns:1fr 1fr;gap:26px 20px;padding:0}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* sessions */
+.sessions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+@media(max-width:960px){.sessions-grid{grid-template-columns:1fr}}
+.lens{position:relative;display:flex;flex-direction:column;gap:20px;padding:34px 30px 30px;border-radius:22px;background:linear-gradient(160deg,var(--ink3),var(--ink2) 60%);border:1px solid var(--line);overflow:hidden;transition:transform .4s var(--ease),border-color .4s,box-shadow .4s}
+.lens:hover{transform:translateY(-6px);border-color:var(--line2);box-shadow:0 40px 60px -40px rgba(0,0,0,.8)}
+.lens .ring{position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(21,19,28,1) 30%,transparent 31%),conic-gradient(from 200deg,rgba(139,108,255,.55),rgba(63,216,200,.45),rgba(255,179,71,.55),rgba(139,108,255,.55));opacity:.5;filter:blur(.4px);transition:transform 1.2s var(--ease),opacity .4s}
+.lens:hover .ring{transform:rotate(60deg);opacity:.85}
+.lens .ring::after{content:"";position:absolute;inset:18px;border-radius:50%;border:1px dashed rgba(236,231,223,.25)}
+.fl{display:flex;align-items:baseline;gap:6px;font-variation-settings:"wdth" 125;font-weight:200;font-size:76px;line-height:.9;letter-spacing:-.04em}
+.fl small{font-size:18px;font-weight:400;letter-spacing:0;color:var(--fog)}
+.lens h3{font-variation-settings:"wdth" 112;font-weight:500;font-size:25px}
+.lens p{color:#c3bece;font-size:15.5px}
+.lens ul{list-style:none;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:18px}
+.lens li{display:flex;gap:10px;font-size:15px;color:#ddd8e3}
+.lens li .svg{width:18px;height:18px;color:var(--amber);margin-top:3px}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;gap:12px}
+.price b{font-variation-settings:"wdth" 110;font-weight:500;font-size:22px}
+.price b small{font-size:13px;color:var(--fog);font-weight:400;margin-right:6px}
+
+/* aerial band */
+.band-img{position:relative;height:min(78vh,760px);overflow:hidden}
+.band-img img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;transform:translateY(var(--par,0px))}
+.band-img .cap{position:absolute;left:var(--pad);bottom:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.band-img blockquote{font-variation-settings:"wdth" 118;font-weight:300;font-size:clamp(28px,4vw,56px);line-height:1.05;letter-spacing:-.02em;max-width:15em;text-shadow:0 6px 40px rgba(0,0,0,.4)}
+.band-img .cap span{font-size:14px;color:#e8e3ec;padding:8px 14px;border-radius:999px;background:rgba(21,19,28,.45);backdrop-filter:blur(8px)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,90px);align-items:center}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+.about-pic{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4}
+.about-pic img{width:100%;height:100%;object-fit:cover}
+.about-pic .tag{position:absolute;left:16px;bottom:16px;padding:8px 14px;border-radius:999px;font-size:13px;background:rgba(21,19,28,.6);backdrop-filter:blur(8px)}
+.about-copy{display:flex;flex-direction:column;gap:22px}
+.about-copy p{color:#cbc6d4;max-width:34em}
+.bag{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;padding:20px;border-radius:20px;background:rgba(236,231,223,.04);border:1px solid var(--line);margin-top:8px}
+.bag img{border-radius:12px;aspect-ratio:1;object-fit:cover}
+.bag h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.bag ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:14px;color:#bfbaca}
+@media(max-width:520px){.bag{grid-template-columns:1fr}.bag img{aspect-ratio:3/2}.bag ul{grid-template-columns:1fr}}
+.facts{display:flex;gap:34px;flex-wrap:wrap}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-variation-settings:"wdth" 125;font-weight:200;font-size:44px;line-height:1}
+.facts span{font-size:14px;color:var(--fog)}
+
+/* book */
+.book{background:radial-gradient(120% 80% at 80% 0%,rgba(139,108,255,.16),transparent 60%),radial-gradient(100% 70% at 0% 100%,rgba(255,179,71,.1),transparent 60%),var(--ink2);border-top:1px solid var(--line)}
+.book-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,90px)}
+@media(max-width:900px){.book-grid{grid-template-columns:1fr}}
+.book-side{display:flex;flex-direction:column;gap:22px}
+.notice{display:flex;gap:12px;padding:16px 18px;border-radius:16px;background:rgba(255,179,71,.08);border:1px solid rgba(255,179,71,.3);font-size:14.5px;color:#f0dcbf;line-height:1.5}
+.notice .svg{color:var(--amber);margin-top:1px}
+form{display:flex;flex-direction:column;gap:20px;padding:clamp(22px,3vw,36px);border-radius:24px;background:rgba(21,19,28,.6);border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+fieldset{border:0;display:flex;flex-direction:column;gap:12px}
+legend,.f{font-size:14px;font-weight:600;color:#dcd7e2;margin-bottom:2px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:620px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{position:relative}
+.tile input{position:absolute;opacity:0;pointer-events:none}
+.tile span{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px 14px;border-radius:16px;border:1px solid var(--line2);font-size:14.5px;font-weight:500;cursor:pointer;transition:.25s var(--ease);height:100%}
+.tile span .svg{width:24px;height:24px;color:var(--fog);transition:color .25s}
+.tile span small{font-size:12.5px;color:var(--fog);font-weight:400}
+.tile:hover span{border-color:var(--paper);transform:translateY(-2px)}
+.tile input:checked+span{border-color:var(--amber);background:rgba(255,179,71,.1);box-shadow:inset 0 0 0 1px var(--amber)}
+.tile input:checked+span .svg{color:var(--amber)}
+.tile input:focus-visible+span{outline:2px solid var(--amber);outline-offset:3px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+label.f{display:flex;flex-direction:column;gap:8px}
+.t{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line2);background:rgba(13,11,18,.7);color:var(--paper);font:inherit;font-size:15.5px;font-weight:400;transition:border-color .2s,box-shadow .2s;color-scheme:dark}
+.t:focus{outline:0;border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,179,71,.15)}
+textarea.t{min-height:110px;resize:vertical}
+.done{display:none;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(22px,3vw,36px);border-radius:24px;background:rgba(21,19,28,.6);border:1px solid rgba(255,179,71,.45)}
+.done.show{display:flex;animation:rise .7s var(--ease) both}
+.done .badge{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(255,179,71,.14);color:var(--amber)}
+.done .badge .svg{width:28px;height:28px}
+.done h3{font-variation-settings:"wdth" 115;font-weight:400;font-size:30px}
+.done p{color:#cbc6d4}
+
+/* footer */
+footer{padding:46px 0 120px;border-top:1px solid var(--line);font-size:14px;color:var(--fog)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;align-items:center}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a:hover{color:var(--paper)}
+.f13{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:1px solid var(--line2);color:var(--paper);transition:.25s}
+.f13:hover{border-color:var(--amber);background:rgba(255,179,71,.08)}
+.f13 b{color:var(--amber);font-weight:600}
+
+/* EVF strip */
+.evf{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:30;display:flex;align-items:center;gap:22px;padding:10px 20px;border-radius:999px;background:rgba(13,11,18,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--line);font-size:15px;color:#efeae4;box-shadow:0 20px 40px -20px rgba(0,0,0,.7);transition:translate .5s var(--ease),opacity .4s}
+.evf.hide{translate:-50% 140%}
+.evf .k{color:var(--fog);margin-right:4px}
+.evf .meter{display:flex;align-items:flex-end;gap:3px;height:16px;position:relative;padding:0 2px}
+.evf .meter i{width:1.5px;height:6px;background:rgba(236,231,223,.5)}
+.evf .meter i:nth-child(4){height:12px;background:#efeae4}
+.evf .meter u{position:absolute;bottom:-5px;left:calc(var(--ev,50%));width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:5px solid var(--amber);translate:-50% 0;transition:left .5s var(--ease)}
+.evf .ttl{color:var(--amber);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evf .sep{width:1px;height:16px;background:var(--line2)}
+.evf [data-v]{transition:opacity .25s}
+@media(max-width:860px){.evf{display:none}}
+
+/* lightbox */
+dialog.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:rgba(10,9,14,.94);color:var(--paper);padding:0}
+dialog.lb::backdrop{background:rgba(10,9,14,.7);backdrop-filter:blur(6px)}
+dialog.lb[open]{display:grid;grid-template-rows:auto 1fr auto;animation:fade .3s both}
+.lb-top,.lb-bot{display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);gap:16px}
+.lb-top h3{font-variation-settings:"wdth" 112;font-weight:500;font-size:18px}
+.lb-mid{position:relative;display:grid;place-items:center;min-height:0;padding:0 clamp(56px,6vw,96px)}
+.lb-mid img{max-width:100%;max-height:calc(100svh - 160px);object-fit:contain;border-radius:4px;animation:focusin .8s var(--ease) both}
+@keyframes focusin{from{filter:blur(18px);opacity:.3;transform:scale(1.03)}to{filter:none;opacity:1;transform:none}}
+.ib{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);background:rgba(236,231,223,.05);transition:.2s}
+.ib:hover{background:rgba(236,231,223,.14);border-color:var(--paper)}
+.lb-mid .ib{position:absolute;top:50%;translate:0 -50%}
+.lb-mid .prev{left:clamp(8px,1.5vw,24px)}.lb-mid .next{right:clamp(8px,1.5vw,24px)}
+.exif{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+.exif span{color:var(--fog)}
+.exif b{font-weight:500;color:var(--paper)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.sheet svg.mark path{stroke-dashoffset:0}}
+</style>
+</head>
+<body class="intro">
+<a class="skip" href="#work">Skip to the photographs</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M14.3 2.3 9.6 10.5M21.7 9.4h-9.4M19.4 17.4l-4.7-8.2M9.7 21.7l4.7-8.2M2.3 14.6h9.4M4.6 6.6l4.7 8.2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.3l1.6-2.2h7.2L17.2 7h2.3A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="9" cy="14" r="5.5"/><circle cx="15" cy="14" r="5.5"/><path d="m10 4 2 3 2-3"/></symbol>
+  <symbol id="i-mtn" viewBox="0 0 24 24"><path d="m2 20 7-11 4 6 3-4 6 9z"/><circle cx="17" cy="6" r="2"/></symbol>
+  <symbol id="i-city" viewBox="0 0 24 24"><path d="M3 21V9l5-3v15M8 21V4l7 3v14M15 21V11l6 2v8M2 21h20"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5-2 3-4 3-4 0-4-3z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-tilt" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 14h18" stroke-dasharray="2 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+</svg>
+
+<!-- viewfinder intro -->
+<div id="intro" aria-hidden="true">
+  <div class="chrome">
+    <div class="grid3"></div>
+    <div class="rec readout"><i></i><span id="ifs">AF-S</span></div>
+    <div class="scale"><svg viewBox="0 0 520 40" id="iscale"></svg></div>
+    <div class="bar readout"><span>M</span><span>f/8</span><span>1/60</span><span>ISO 100</span><span id="ifocus">∞</span><span class="on" id="iok">&nbsp;</span><span>[ 214 ]</span></div>
+  </div>
+  <canvas id="iris"></canvas>
+  <button class="skipi" id="skipIntro" tabindex="-1">Skip intro</button>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Mira Lenz Photography, back to top"><svg class="svg ap" style="color:var(--amber)"><use href="#i-ap"/></svg>Mira Lenz</a>
+    <nav class="links" aria-label="Main">
+      <a href="#work">Work</a><a href="#tilt">Tilt-shift</a><a href="#process">Process</a><a href="#sessions">Sessions</a><a href="#about">About</a>
+      <a class="btn sm" href="#book" style="margin-left:8px">Book a session</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><svg class="svg"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<div class="mob" id="mob">
+  <a href="#work">Work</a><a href="#tilt">Tilt-shift</a><a href="#process">Process</a><a href="#sessions">Sessions</a><a href="#about">About</a>
+  <a class="btn" href="#book">Book a session</a>
+</div>
+
+<main id="top">
+<section class="hero" id="hero" data-exif='{"t":"Blue hour, Moraine","f":"f/8","s":"1/60","i":"ISO 100","l":"45 mm","ev":0}'>
+  <img class="layer soft" src="img/hero-1600.webp" srcset="img/hero-900.webp 900w,img/hero-1600.webp 1600w" sizes="100vw" alt="" aria-hidden="true">
+  <img class="layer sharp" id="heroSharp" src="img/hero-1600.webp" srcset="img/hero-900.webp 900w,img/hero-1600.webp 1600w" sizes="100vw" alt="A still alpine lake at blue hour, mist on the water and the first light on the peaks">
+  <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="af" id="af" aria-hidden="true"><b></b><b></b><b></b><b></b><span class="readout">Focus locked</span></div>
+  <div class="hint"><svg class="svg"><use href="#i-pointer"/></svg>Move to choose the focus</div>
+  <div class="hero-copy">
+    <div class="wrap">
+      <h1 class="wordmark">Mira Lenz</h1>
+      <div class="hero-row">
+        <p>Photographer in Austin, Texas. Portraits, weddings, quiet landscapes and tilt-shift cities, made slowly and printed to last.</p>
+        <div class="ctas">
+          <a class="btn" href="#book"><svg class="svg"><use href="#i-cal"/></svg>Book a session</a>
+          <a class="btn ghost" href="#work"><svg class="svg"><use href="#i-down"/></svg>See the work</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="work-head">
+      <div>
+        <span class="kicker"><svg class="svg"><use href="#i-cam"/></svg>Selected work</span>
+        <h2 class="h2" id="work-h">Pick a subject.<br>Watch it come into focus.</h2>
+      </div>
+      <div class="chips" role="group" aria-label="Filter photographs">
+        <button class="chip" data-f="all" aria-pressed="true"><svg class="svg"><use href="#i-grid"/></svg>Everything</button>
+        <button class="chip" data-f="portrait" aria-pressed="false"><svg class="svg"><use href="#i-face"/></svg>Portraits</button>
+        <button class="chip" data-f="wedding" aria-pressed="false"><svg class="svg"><use href="#i-ring"/></svg>Weddings</button>
+        <button class="chip" data-f="land" aria-pressed="false"><svg class="svg"><use href="#i-mtn"/></svg>Landscape and night</button>
+        <button class="chip" data-f="city" aria-pressed="false"><svg class="svg"><use href="#i-city"/></svg>City</button>
+        <button class="chip" data-f="tilt" aria-pressed="false"><svg class="svg"><use href="#i-tilt"/></svg>Tilt-shift</button>
+        <button class="chip" data-f="wild" aria-pressed="false"><svg class="svg"><use href="#i-paw"/></svg>Wildlife</button>
+        <button class="chip" data-f="commercial" aria-pressed="false"><svg class="svg"><use href="#i-box"/></svg>Commercial</button>
+      </div>
+    </div>
+
+    <div class="gallery" id="gallery">
+      <figure class="ph g-portrait" tabindex="0" data-c="portrait" data-exif='{"t":"June, by the north window","f":"f/1.4","s":"1/320","i":"ISO 200","l":"85 mm","ev":-0.3}'>
+        <img src="img/portrait-900.webp" data-full="img/portrait-1600.webp" alt="A woman with short dark curls in a cream sweater, lit softly by a window" loading="lazy" width="900" height="1200">
+        <figcaption><span>June, by the north window</span><small class="readout">85 mm f/1.4</small></figcaption>
+      </figure>
+      <figure class="ph g-fox" tabindex="0" data-c="wild" data-exif='{"t":"First snow, Kenai","f":"f/4","s":"1/1000","i":"ISO 800","l":"600 mm","ev":0.7}'>
+        <img src="img/fox-900.webp" data-full="img/fox-1600.webp" alt="A red fox sitting in deep snow, looking straight at the camera" loading="lazy" width="900" height="600">
+        <figcaption><span>First snow, Kenai</span><small class="readout">600 mm f/4</small></figcaption>
+      </figure>
+      <figure class="ph g-stairs" tabindex="0" data-c="city" data-exif='{"t":"Spiral, noon","f":"f/11","s":"1/30","i":"ISO 100","l":"24 mm TS","ev":-1}'>
+        <img src="img/stairs-900.webp" data-full="img/stairs-1600.webp" alt="A concrete spiral staircase from below, cut by a shaft of sunlight" loading="lazy" width="900" height="900">
+        <figcaption><span>Spiral, noon</span><small class="readout">24 mm f/11</small></figcaption>
+      </figure>
+      <figure class="ph g-still" tabindex="0" data-c="commercial" data-exif='{"t":"Studio still, for Hollow Clay","f":"f/5.6","s":"1/160","i":"ISO 100","l":"100 mm","ev":0}'>
+        <img src="img/still-900.webp" data-full="img/still-1600.webp" alt="A sand-colored ceramic vase with dried grasses casting long shadows on a plaster wall" loading="lazy" width="900" height="900">
+        <figcaption><span>Studio still, for Hollow Clay</span><small class="readout">100 mm f/5.6</small></figcaption>
+      </figure>
+      <figure class="ph g-wedding" tabindex="0" data-c="wedding" data-exif='{"t":"Ana and Theo, Fredericksburg","f":"f/2","s":"1/800","i":"ISO 100","l":"85 mm","ev":0.3}'>
+        <img src="img/wedding-900.webp" data-full="img/wedding-1600.webp" alt="A bride and groom walking hand in hand through a golden wheat field at sunset" loading="lazy" width="900" height="600">
+        <figcaption><span>Ana and Theo, Fredericksburg</span><small class="readout">85 mm f/2</small></figcaption>
+      </figure>
+      <figure class="ph g-astro" tabindex="0" data-c="land" data-exif='{"t":"Arch under the core","f":"f/2.8","s":"20 s","i":"ISO 6400","l":"14 mm","ev":-0.7}'>
+        <img src="img/astro-900.webp" data-full="img/astro-1600.webp" alt="The Milky Way arching over a red sandstone arch in the desert" loading="lazy" width="900" height="1200">
+        <figcaption><span>Arch under the core</span><small class="readout">14 mm f/2.8</small></figcaption>
+      </figure>
+      <div class="g-note"><p>I shoot on two lenses most days and wait for the light more than I chase it. Every gallery is edited by hand, one frame at a time.</p></div>
+      <figure class="ph g-street" tabindex="0" data-c="city" data-exif='{"t":"Rain, Shimokitazawa","f":"f/1.8","s":"1/125","i":"ISO 3200","l":"35 mm","ev":-1.3}'>
+        <img src="img/street-900.webp" data-full="img/street-1600.webp" alt="A person with a clear umbrella walking down a rainy alley lit by lanterns" loading="lazy" width="900" height="1200">
+        <figcaption><span>Rain, Shimokitazawa</span><small class="readout">35 mm f/1.8</small></figcaption>
+      </figure>
+      <figure class="ph g-harbor" tabindex="0" data-c="tilt" data-exif='{"t":"Toy harbor, Rockport","f":"f/5.6","s":"1/500","i":"ISO 100","l":"45 mm TS","ev":0.3}'>
+        <img src="img/harbor-900.webp" data-full="img/harbor-1600.webp" alt="A tilt-shift view of a harbor where the colorful boats look like toys" loading="lazy" width="900" height="600">
+        <figcaption><span>Toy harbor, Rockport</span><small class="readout">45 mm TS f/5.6</small></figcaption>
+      </figure>
+      <figure class="ph g-city" tabindex="0" data-c="tilt" data-exif='{"t":"Crosswalk, golden hour","f":"f/8","s":"1/250","i":"ISO 200","l":"90 mm TS","ev":0}'>
+        <img src="img/city-900.webp" data-full="img/city-1600.webp" alt="A tilt-shift city intersection at golden hour with tiny taxis and people" loading="lazy" width="900" height="600">
+        <figcaption><span>Crosswalk, golden hour</span><small class="readout">90 mm TS f/8</small></figcaption>
+      </figure>
+      <figure class="ph g-aerial" tabindex="0" data-c="land" data-exif='{"t":"Lace, Vík","f":"f/5.6","s":"1/1000","i":"ISO 100","l":"24 mm","ev":0}'>
+        <img src="img/aerial-900.webp" data-full="img/aerial-1600.webp" alt="Turquoise waves breaking on black sand, seen from directly above" loading="lazy" width="900" height="500">
+        <figcaption><span>Lace, Vík</span><small class="readout">24 mm f/5.6</small></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec tilt" id="tilt" aria-labelledby="tilt-h" data-exif='{"t":"Tilt-shift studio","f":"f/5.6","s":"1/500","i":"ISO 100","l":"45 mm TS","ev":0.3}'>
+  <div class="wrap">
+    <div class="tilt-grid">
+      <div class="stage" id="stage" tabindex="0" role="slider" aria-label="Focus band position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52" aria-valuetext="Focus band at 52 percent">
+        <img class="tb" id="tb" src="img/harbor-1600.webp" alt="" aria-hidden="true">
+        <img class="ts" id="ts" src="img/harbor-1600.webp" alt="Tilt-shift photograph of a harbor with toy-like boats">
+        <div class="band"><span class="grip readout"><svg class="svg"><use href="#i-drag"/></svg>Drag the focus</span></div>
+      </div>
+      <div class="panel">
+        <span class="kicker"><svg class="svg"><use href="#i-tilt"/></svg>Tilt-shift studio</span>
+        <h2 class="h2" id="tilt-h" style="font-size:clamp(36px,4.4vw,62px)">Make the world look small.</h2>
+        <p class="lead">A tilt-shift lens bends the plane of focus, so only a thin slice stays sharp. Real streets start to look like models. Drag the band and see for yourself.</p>
+        <div class="seg" role="group" aria-label="Choose a scene">
+          <button aria-pressed="true" data-src="img/harbor-1600.webp" data-alt="Tilt-shift photograph of a harbor with toy-like boats" data-y="58">Harbor</button>
+          <button aria-pressed="false" data-src="img/city-1600.webp" data-alt="Tilt-shift photograph of a city intersection at golden hour" data-y="52">Crosswalk</button>
+        </div>
+        <div class="ctrl"><label for="tw"><span>Depth of field</span><output id="two" class="readout">Shallow</output></label><input id="tw" type="range" min="4" max="26" value="9"></div>
+        <div class="ctrl"><label for="tbr"><span>Blur strength</span><output id="tbo" class="readout">9 px</output></label><input id="tbr" type="range" min="2" max="18" value="9"></div>
+        <div class="compare"><span>Show the photo straight</span><button class="switch" id="raw" role="switch" aria-checked="false" aria-label="Show the photo without the tilt-shift effect"></button></div>
+        <p class="tipp"><svg class="svg"><use href="#i-info"/></svg>Works best from high up, looking down, on a bright day. Ask about a tilt-shift session for your street, campus or event.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sheet" id="process" aria-labelledby="proc-h" data-exif='{"t":"Contact sheet","f":"f/5.6","s":"1/125","i":"ISO 400","l":"50 mm","ev":0}'>
+  <div class="wrap">
+    <span class="kicker"><svg class="svg"><use href="#i-grid"/></svg>How a session works</span>
+    <h2 class="h2" id="proc-h" style="margin-top:18px">From first call to framed print.</h2>
+    <p class="lead" style="margin-top:18px">Four steps, laid out the way I still review every shoot: on a contact sheet, with a red pencil.</p>
+    <div class="strip">
+      <div class="frames">
+        <div class="frame"><div class="edge readout"><span>▸ 1</span><span>MLZ 400</span></div><div class="shot"><img src="img/still-900.webp" alt="" loading="lazy"></div></div>
+        <div class="frame"><div class="edge readout"><span>▸ 2</span><span>MLZ 400</span></div><div class="shot"><img src="img/photographer-900.webp" alt="" loading="lazy" style="object-position:50% 30%"></div></div>
+        <div class="frame"><div class="edge readout"><span>▸ 3</span><span>MLZ 400</span></div><div class="shot" style="overflow:visible"><img src="img/portrait-900.webp" alt="" loading="lazy" style="object-position:50% 30%;border-radius:2px"><svg class="mark" viewBox="0 0 112 116" preserveAspectRatio="none" aria-hidden="true"><path style="--len:330" d="M60 6C26 4 5 22 6 56s30 54 58 53 42-22 42-52S88 8 50 10"/></svg></div></div>
+        <div class="frame"><div class="edge readout"><span>▸ 4</span><span>MLZ 400</span></div><div class="shot"><img src="img/wedding-900.webp" alt="" loading="lazy"></div></div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><h3><span class="readout">1</span>Plan</h3><p>A 20 minute call about the people, the place and the light. I send a shot list and a timeline.</p></div>
+      <div class="step"><h3><span class="readout">2</span>Shoot</h3><p>Relaxed, unhurried and mostly natural light. I'll tell you exactly where to stand, and when not to pose.</p></div>
+      <div class="step"><h3><span class="readout">3</span>Select</h3><p>I pick the strongest frames, then edit each by hand. You see a private proof gallery within a week.</p></div>
+      <div class="step"><h3><span class="readout">4</span>Deliver</h3><p>Full resolution files, a print release and an optional archival print box, ready to frame.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sessions" aria-labelledby="ses-h" data-exif='{"t":"Sessions","f":"f/2","s":"1/250","i":"ISO 200","l":"35 mm","ev":0}'>
+  <div class="wrap">
+    <span class="kicker"><svg class="svg"><use href="#i-ap"/></svg>Sessions</span>
+    <h2 class="h2" id="ses-h" style="margin-top:18px">Choose your lens.</h2>
+    <p class="lead" style="margin-top:18px">Each session is built around the lens I use most for it, so you know the look before we start.</p>
+    <div class="sessions-grid">
+      <article class="lens"><div class="ring" aria-hidden="true"></div>
+        <div class="fl readout">85<small>mm</small></div>
+        <h3>Portrait</h3><p>For headshots, families, graduates and anyone who wants a photograph that looks like them.</p>
+        <ul><li><svg class="svg"><use href="#i-check"/></svg>One hour, one location</li><li><svg class="svg"><use href="#i-check"/></svg>25 hand-edited images</li><li><svg class="svg"><use href="#i-check"/></svg>Private online gallery</li></ul>
+        <div class="price"><b><small>from</small>$450</b><a class="btn sm ghost" href="#book" data-pick="Portrait">Book this</a></div></article>
+      <article class="lens"><div class="ring" aria-hidden="true"></div>
+        <div class="fl readout">35<small>mm</small></div>
+        <h3>Wedding</h3><p>Documentary coverage of the whole day, from getting ready to the last dance.</p>
+        <ul><li><svg class="svg"><use href="#i-check"/></svg>Eight hours with a second shooter</li><li><svg class="svg"><use href="#i-check"/></svg>500+ edited images</li><li><svg class="svg"><use href="#i-check"/></svg>Linen album add-on</li></ul>
+        <div class="price"><b><small>from</small>$3,800</b><a class="btn sm ghost" href="#book" data-pick="Wedding">Book this</a></div></article>
+      <article class="lens"><div class="ring" aria-hidden="true"></div>
+        <div class="fl readout">45<small>mm TS</small></div>
+        <h3>Brand and tilt-shift</h3><p>Products, spaces and miniature city views for brands, venues and real estate.</p>
+        <ul><li><svg class="svg"><use href="#i-check"/></svg>Half day in studio or on site</li><li><svg class="svg"><use href="#i-check"/></svg>40 images with commercial license</li><li><svg class="svg"><use href="#i-check"/></svg>Tilt-shift set included</li></ul>
+        <div class="price"><b><small>from</small>$900</b><a class="btn sm ghost" href="#book" data-pick="Brand">Book this</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band-img" aria-label="Aerial photograph of waves on black sand" data-exif='{"t":"Lace, Vík","f":"f/5.6","s":"1/1000","i":"ISO 100","l":"24 mm","ev":0}'>
+  <img id="par" src="img/aerial-1600.webp" alt="" loading="lazy">
+  <div class="cap"><blockquote>Wait for the light. Then wait a little longer.</blockquote><span class="readout">Vík, Iceland · 24 mm f/5.6</span></div>
+</section>
+
+<section class="sec" id="about" aria-labelledby="about-h" data-exif='{"t":"Self portrait","f":"f/2","s":"1/200","i":"ISO 400","l":"50 mm","ev":-0.3}'>
+  <div class="wrap about-grid">
+    <div class="about-pic"><img src="img/photographer-900.webp" alt="Mira Lenz holding a rangefinder camera in a sunlit studio" loading="lazy"><span class="tag"><svg class="svg" style="width:14px;height:14px;display:inline;vertical-align:-2px;margin-right:6px;color:var(--amber)"><use href="#i-pin"/></svg>East Austin studio</span></div>
+    <div class="about-copy">
+      <span class="kicker"><svg class="svg"><use href="#i-face"/></svg>About</span>
+      <h2 class="h2" id="about-h">Hi, I'm Mira.</h2>
+      <p>I started with my grandfather's rangefinder and never really put it down. Twelve years later I photograph weddings across the Hill Country, portraits in my East Austin studio, and the occasional far-off coastline when the season is quiet.</p>
+      <p>My style is calm and honest: natural light, real moments, and colour that still looks right in twenty years.</p>
+      <div class="facts"><div><b class="readout">12</b><span>years shooting</span></div><div><b class="readout">140+</b><span>weddings</span></div><div><b class="readout">31</b><span>countries</span></div></div>
+      <div class="bag"><img src="img/lens-900.webp" alt="A camera lens with violet and amber reflections on its front glass" loading="lazy">
+        <div><h3>In the bag</h3><ul class="readout"><li>Full frame mirrorless, two bodies</li><li>35 mm f/1.4</li><li>85 mm f/1.4</li><li>45 mm and 90 mm tilt-shift</li><li>600 mm f/4 for wildlife</li><li>A film rangefinder, always</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec book" id="book" aria-labelledby="book-h" data-exif='{"t":"Booking","f":"f/2.8","s":"1/125","i":"ISO 200","l":"35 mm","ev":0}'>
+  <div class="wrap book-grid">
+    <div class="book-side">
+      <span class="kicker"><svg class="svg"><use href="#i-cal"/></svg>Book a session</span>
+      <h2 class="h2" id="book-h">Let's find your light.</h2>
+      <p class="lead">Tell me a little about what you have in mind. I reply within two days with available dates and a simple quote.</p>
+      <div class="notice"><svg class="svg"><use href="#i-info"/></svg><span>This is a concept site by Flowstate13. Mira Lenz isn't a real studio, so the form below won't send anything.</span></div>
+    </div>
+    <div>
+      <form id="bookForm" novalidate>
+        <fieldset><legend>What are we shooting?</legend>
+          <div class="tiles">
+            <label class="tile"><input type="radio" name="kind" value="Portrait" checked><span><svg class="svg"><use href="#i-face"/></svg>Portrait<small>from $450</small></span></label>
+            <label class="tile"><input type="radio" name="kind" value="Wedding"><span><svg class="svg"><use href="#i-ring"/></svg>Wedding<small>from $3,800</small></span></label>
+            <label class="tile"><input type="radio" name="kind" value="Brand"><span><svg class="svg"><use href="#i-box"/></svg>Brand<small>from $900</small></span></label>
+            <label class="tile"><input type="radio" name="kind" value="Tilt-shift"><span><svg class="svg"><use href="#i-tilt"/></svg>Tilt-shift<small>ask me</small></span></label>
+          </div>
+        </fieldset>
+        <div class="row2">
+          <label class="f">Your name<input class="t" name="name" autocomplete="name" placeholder="First and last name"></label>
+          <label class="f">Email<input class="t" type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+        </div>
+        <div class="row2">
+          <label class="f">Preferred date<input class="t" type="date" name="date"></label>
+          <label class="f">Where<input class="t" name="where" placeholder="Studio, a park, your venue"></label>
+        </div>
+        <label class="f">Anything else?<textarea class="t" name="msg" placeholder="Who's in the photos, the feel you're after, a place that matters to you"></textarea></label>
+        <button class="btn" type="submit" style="align-self:flex-start"><svg class="svg"><use href="#i-cam"/></svg>Send booking request</button>
+      </form>
+      <div class="done" id="done" role="status" aria-live="polite">
+        <div class="badge"><svg class="svg"><use href="#i-check"/></svg></div>
+        <h3>Request ready</h3>
+        <p id="doneMsg">On a real site, Mira would get this in her inbox and the date would be held for 48 hours. This one is a Flowstate13 concept, so nothing was sent.</p>
+        <a class="btn" href="https://flowstate13.com/#start">Want a site like this? Start a project<svg class="svg"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Mira Lenz Photography, a concept studio in Austin, Texas. All photographs made for this concept in ComfyUI.</span>
+    <nav aria-label="Footer"><a href="#work">Work</a><a href="#tilt">Tilt-shift</a><a href="#sessions">Sessions</a><a href="#book">Book</a></nav>
+    <a class="f13" href="https://flowstate13.com" rel="noopener"><svg class="svg" style="width:16px;height:16px;color:var(--amber)"><use href="#i-spark"/></svg>Designed and built by <b>Flowstate13</b></a>
+  </div>
+</footer>
+
+<div class="evf readout" id="evf" aria-hidden="true">
+  <span class="ttl" data-v="t">Blue hour, Moraine</span><span class="sep"></span>
+  <span data-v="l">45 mm</span><span data-v="f">f/8</span><span data-v="s">1/60</span><span data-v="i">ISO 100</span>
+  <span class="meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u id="evu"></u></span>
+  <span class="sep"></span><span><span class="k">[</span><span id="frames">214</span><span class="k" style="margin:0 0 0 4px">]</span></span>
+</div>
+
+<dialog class="lb" id="lb" aria-labelledby="lbT">
+  <div class="lb-top"><h3 id="lbT">Photo</h3><button class="ib" id="lbX" aria-label="Close"><svg class="svg"><use href="#i-x"/></svg></button></div>
+  <div class="lb-mid"><button class="ib prev" id="lbP" aria-label="Previous photo"><svg class="svg"><use href="#i-left"/></svg></button><img id="lbI" alt=""><button class="ib next" id="lbN" aria-label="Next photo"><svg class="svg"><use href="#i-right"/></svg></button></div>
+  <div class="lb-bot readout"><div class="exif" id="lbE"></div><span id="lbC" style="color:var(--fog)"></span></div>
+</dialog>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const body=document.body,hero=$('#hero'),af=$('#af'),soft=$('.hero .soft');
+
+/* ---------- nav ---------- */
+const nav=$('#nav');const onS=()=>nav.classList.toggle('sc',scrollY>10);onS();addEventListener('scroll',onS,{passive:true});
+const bur=$('#burger'),mob=$('#mob');
+bur.onclick=()=>{const o=mob.classList.toggle('open');bur.setAttribute('aria-expanded',o);bur.setAttribute('aria-label',o?'Close menu':'Open menu');bur.innerHTML=`<svg class="svg"><use href="#i-${o?'x':'menu'}"/></svg>`};
+mob.querySelectorAll('a').forEach(a=>a.onclick=()=>{mob.classList.remove('open');bur.setAttribute('aria-expanded',false);bur.innerHTML='<svg class="svg"><use href="#i-menu"/></svg>'});
+
+/* ---------- hero focus pull follows pointer ---------- */
+let fx=.66,fy=.3,tx=fx,ty=fy,lockT=0,heroOn=true;
+const setF=()=>{hero.style.setProperty('--fx',(fx*100)+'%');hero.style.setProperty('--fy',(fy*100)+'%')};
+setF();
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(fine){
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;af.classList.remove('lock');clearTimeout(lockT);lockT=setTimeout(()=>af.classList.add('lock'),380)});
+  const loop=()=>{if(heroOn){fx+=(tx-fx)*.14;fy+=(ty-fy)*.14;setF()}requestAnimationFrame(loop)};loop();
+}
+new IntersectionObserver(es=>{heroOn=es[0].isIntersecting}).observe(hero);
+const sizeR=()=>hero.style.setProperty('--fr',Math.round(Math.max(innerWidth,innerHeight)*(fine?.24:.5))+'px');sizeR();addEventListener('resize',sizeR);
+
+/* ---------- viewfinder intro ---------- */
+const intro=$('#intro'),cv=$('#iris'),cx=cv.getContext('2d');
+let played=false;try{played=sessionStorage.getItem('lenzIntro')==='1'}catch(e){}
+function finish(){
+  if(body.classList.contains('reveal'))return;
+  intro.remove();hero.style.setProperty('--hb',5);
+  body.classList.remove('intro');body.classList.add('reveal');af.classList.add('lock');
+  try{sessionStorage.setItem('lenzIntro','1')}catch(e){}
+}
+if(RM||played){intro.remove();body.classList.remove('intro');af.classList.add('lock');}
+else{
+  // focus scale
+  const sc=$('#iscale');let tk='';const marks=[['0.7',20],['1',90],['1.5',170],['2',240],['3',320],['5',400],['∞',500]];
+  for(let x=20;x<=500;x+=10)tk+=`<line x1="${x}" x2="${x}" y1="${x%40===20?6:12}" y2="20" stroke="#f2eee8" stroke-opacity=".6"/>`;
+  marks.forEach(([t,x])=>tk+=`<text x="${x}" y="36" text-anchor="middle">${t}</text>`);
+  tk+=`<path id="needle" d="M0 0l6 -6h-12z" fill="#ffb347" transform="translate(500 4) rotate(180)"/>`;
+  sc.innerHTML=tk;const needle=$('#needle'),ifocus=$('#ifocus'),iok=$('#iok');
+  const dpr=Math.min(2,devicePixelRatio||1);
+  const fit=()=>{cv.width=innerWidth*dpr;cv.height=innerHeight*dpr};fit();addEventListener('resize',fit);
+  const R=()=>Math.hypot(innerWidth,innerHeight)*.62;
+  function iris(r,rot,a=1){
+    const w=innerWidth,h=innerHeight,c=[w/2,h/2],n=9;
+    cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,h);if(a<=0)return;
+    cx.globalAlpha=a;cx.beginPath();cx.rect(0,0,w,h);
+    const pts=[];for(let k=0;k<n;k++){const t=rot+k*Math.PI*2/n;pts.push([c[0]+Math.cos(t)*r,c[1]+Math.sin(t)*r])}
+    cx.moveTo(...pts[0]);for(let k=n-1;k>=0;k--)cx.lineTo(...pts[k]);cx.closePath();
+    const g=cx.createRadialGradient(c[0],c[1],r,c[0],c[1],r+R());g.addColorStop(0,'#2a2733');g.addColorStop(.12,'#121017');g.addColorStop(1,'#060509');
+    cx.fillStyle=g;cx.fill('evenodd');
+    cx.strokeStyle='rgba(255,255,255,.09)';cx.lineWidth=1.2;
+    for(let k=0;k<n;k++){const p=pts[k],q=pts[(k+n-1)%n],dx=p[0]-q[0],dy=p[1]-q[1],L=Math.hypot(dx,dy)||1;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]+dx/L*R()*1.4,p[1]+dy/L*R()*1.4);cx.stroke()}
+    cx.globalAlpha=1;
+  }
+  // blur keyframes: autofocus hunt
+  const K=[[0,34],[700,30],[1250,3],[1500,11],[1850,0]];
+  const blurAt=t=>{for(let i=1;i<K.length;i++){if(t<=K[i][0]){const [a,va]=K[i-1],[b,vb]=K[i],u=(t-a)/(b-a),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;return va+(vb-va)*e}}return 0};
+  const dist=['∞','10 m','5 m','3.2 m','2.4 m','2.1 m'];
+  let t0=null,opened=false,closed=false;
+  hero.style.setProperty('--hb',34);hero.classList.add('introing');
+  $('#heroSharp').style.opacity=0;
+  function frame(ts){
+    if(!document.body.contains(intro))return;
+    if(t0===null)t0=ts;const t=ts-t0;
+    // opening iris 0-700
+    if(t<700){const u=t/700,e=1-Math.pow(1-u,3);iris(R()*e+2,.6-e*.6)}else if(!opened){opened=true;iris(R()*1.2,0,0)}
+    // focus hunt
+    if(t<2000){const b=blurAt(t);hero.style.setProperty('--hb',b.toFixed(2));const p=Math.min(1,t/1850);needle.setAttribute('transform',`translate(${500-p*(500-232)} 4) rotate(180)`);ifocus.textContent=dist[Math.min(dist.length-1,Math.floor(p*dist.length))]}
+    if(t>1900&&!intro.classList.contains('ok')){intro.classList.add('ok');iok.textContent='● AF';af.classList.add('lock');$('#heroSharp').style.opacity=1;hero.style.setProperty('--hb',5)}
+    // shutter: close 2250-2550, open 2550-2900
+    if(t>2250&&t<2550){const u=(t-2250)/300,e=u*u;iris(R()*(1-e),e*.9)}
+    if(t>=2550&&!closed){closed=true;intro.querySelector('.chrome').style.opacity=0;intro.querySelector('.skipi').style.display='none'}
+    if(t>=2550&&t<2950){const u=(t-2550)/400,e=1-Math.pow(1-u,3);iris(R()*e,.9-e*.9)}
+    if(t>=2600&&!body.classList.contains('reveal')){body.classList.remove('intro');body.classList.add('reveal')}
+    if(t>=2950){finish();return}
+    requestAnimationFrame(frame);
+  }
+  iris(2,.6);
+  const go=()=>requestAnimationFrame(frame);
+  const hi=$('#heroSharp');(hi.complete?go():hi.addEventListener('load',go,{once:true}));
+  setTimeout(()=>{if(t0===null)go()},2500);
+  $('#skipIntro').onclick=()=>{$('#heroSharp').style.opacity=1;finish()};
+  addEventListener('keydown',function k(e){if(document.body.contains(intro)){$('#heroSharp').style.opacity=1;finish()}removeEventListener('keydown',k)});
+}
+
+/* ---------- EVF strip ---------- */
+const evf=$('#evf'),evu=$('#evu'),frames=$('#frames');
+const setEVF=d=>{if(!d)return;['t','l','f','s','i'].forEach(k=>{const el=evf.querySelector(`[data-v="${k}"]`);if(el&&el.textContent!==d[k]){el.style.opacity=0;setTimeout(()=>{el.textContent=d[k];el.style.opacity=1},140)}});evu.style.setProperty('--ev',(50+(d.ev||0)*16)+'%')};
+const secs=$$('[data-exif]').filter(e=>e.tagName!=='FIGURE');
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setEVF(JSON.parse(e.target.dataset.exif));const i=secs.indexOf(e.target);frames.textContent=214-i*3}}),{rootMargin:'-45% 0px -45% 0px'});
+secs.forEach(s=>so.observe(s));
+// hide evf near footer
+new IntersectionObserver(es=>evf.classList.toggle('hide',es[0].isIntersecting)).observe(document.querySelector('footer'));
+
+/* ---------- gallery: rack focus on scroll + filter ---------- */
+const figs=$$('.ph');
+let cur='all';
+$$('.chip').forEach(c=>c.onclick=()=>{cur=c.dataset.f;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));figs.forEach(f=>{const off=cur!=='all'&&f.dataset.c!==cur;f.classList.toggle('off',off);f.style.setProperty('--off',off?1:0);f.tabIndex=off?-1:0});
+  const first=figs.find(f=>!f.classList.contains('off'));if(first&&cur!=='all'){const r=first.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)first.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}});
+const vis=new Set();const vo=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));figs.forEach(f=>vo.observe(f));
+let tick=false;
+const rack=()=>{tick=false;if(RM||!fine)return;const H=innerHeight;vis.forEach(f=>{const r=f.getBoundingClientRect();const c=(r.top+r.height/2)/H;const d=Math.max(0,Math.abs(c-.5)-.36);f.style.setProperty('--rb',Math.min(4.5,d*18).toFixed(2))})};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(rack)}},{passive:true});rack();
+figs.forEach(f=>{f.addEventListener('pointerenter',()=>!f.classList.contains('off')&&setEVF(JSON.parse(f.dataset.exif)));f.addEventListener('focus',()=>setEVF(JSON.parse(f.dataset.exif)))});
+
+/* ---------- lightbox ---------- */
+const lb=$('#lb'),lbI=$('#lbI'),lbT=$('#lbT'),lbE=$('#lbE'),lbC=$('#lbC');let li=0;
+const live=()=>figs.filter(f=>!f.classList.contains('off'));
+const show=i=>{const L=live();li=(i+L.length)%L.length;const f=L[li],d=JSON.parse(f.dataset.exif),im=f.querySelector('img');lbI.style.animation='none';lbI.offsetHeight;lbI.style.animation='';lbI.src=im.dataset.full;lbI.alt=im.alt;lbT.textContent=d.t;lbE.innerHTML=`<span><b>${d.l}</b></span><span>Aperture <b>${d.f}</b></span><span>Shutter <b>${d.s}</b></span><span><b>${d.i}</b></span>`;lbC.textContent=`${li+1} of ${L.length}`};
+figs.forEach(f=>{const open=()=>{if(f.classList.contains('off'))return;show(live().indexOf(f));lb.showModal()};f.addEventListener('click',open);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+$('#lbX').onclick=()=>lb.close();$('#lbP').onclick=()=>show(li-1);$('#lbN').onclick=()=>show(li+1);
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-mid'))lb.close()});
+
+/* ---------- tilt-shift studio ---------- */
+const st=$('#stage'),tb=$('#tb'),ts=$('#ts'),twI=$('#tw'),tbI=$('#tbr'),two=$('#two'),tbo=$('#tbo');
+let ty2=58;
+const paint=()=>{st.style.setProperty('--ty',ty2+'%');const w=+twI.value;st.style.setProperty('--tw',w+'%');st.style.setProperty('--tf',(w*.9+4)+'%');st.style.setProperty('--tblur',tbI.value+'px');
+  two.textContent=w<8?'Razor thin':w<13?'Shallow':w<19?'Medium':'Deep';tbo.textContent=tbI.value+' px';
+  [twI,tbI].forEach(r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%'));
+  st.setAttribute('aria-valuenow',Math.round(ty2));st.setAttribute('aria-valuetext',`Focus band at ${Math.round(ty2)} percent`)};
+paint();twI.oninput=paint;tbI.oninput=paint;
+let drag=false;const mv=e=>{const r=st.getBoundingClientRect();ty2=Math.max(8,Math.min(92,(e.clientY-r.top)/r.height*100));paint()};
+st.addEventListener('pointerdown',e=>{drag=true;st.setPointerCapture(e.pointerId);mv(e)});
+st.addEventListener('pointermove',e=>{if(drag)mv(e)});
+st.addEventListener('pointerup',()=>drag=false);st.addEventListener('pointercancel',()=>drag=false);
+st.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();ty2=Math.max(8,Math.min(92,ty2+(e.key==='ArrowUp'?-3:3)));paint()}});
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));tb.src=ts.src=b.dataset.src;ts.alt=b.dataset.alt;ty2=+b.dataset.y;paint()});
+const raw=$('#raw');raw.onclick=()=>{const on=raw.getAttribute('aria-checked')!=='true';raw.setAttribute('aria-checked',on);st.classList.toggle('raw',on)};
+// gentle demo sweep the first time it is seen
+if(!RM){const so2=new IntersectionObserver(es=>{if(es[0].isIntersecting){so2.disconnect();let s=null;const a=ts2=>{if(drag)return;if(s===null)s=ts2;const u=(ts2-s)/2200;if(u>1)return;ty2=58+Math.sin(u*Math.PI*2)*16;paint();requestAnimationFrame(a)};setTimeout(()=>requestAnimationFrame(a),500)}},{threshold:.6});so2.observe(st)}
+
+/* ---------- contact sheet pencil ---------- */
+const sh=$('#process');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){sh.classList.add('in');o.disconnect()}},{threshold:.35}).observe(sh);
+
+/* ---------- aerial parallax ---------- */
+const par=$('#par');if(!RM)addEventListener('scroll',()=>{const r=par.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;par.style.setProperty('--par',((r.top+r.height/2-innerHeight/2)*-.12).toFixed(1)+'px')},{passive:true});
+
+/* ---------- booking ---------- */
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const r=document.querySelector(`input[name=kind][value="${a.dataset.pick}"]`);if(r)r.checked=true}));
+const form=$('#bookForm');form.addEventListener('submit',e=>{e.preventDefault();const em=form.email;if(!em.value||!em.checkValidity()){em.focus();em.setCustomValidity('');em.style.borderColor='#ff8a7a';em.placeholder='Add an email so Mira can reply';return}
+  const k=form.kind.value,n=(form.name.value||'').trim().split(' ')[0];
+  $('#doneMsg').textContent=`${n?`Thanks, ${n}. `:''}Your ${k.toLowerCase()} request is ready. On a real site, Mira would get this in her inbox and hold your date for 48 hours. This one is a Flowstate13 concept, so nothing was sent.`;
+  form.style.display='none';$('#done').classList.add('show')});
+})();
+</script>
+</body>
+</html>
