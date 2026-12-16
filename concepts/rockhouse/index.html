@@ -433,7 +433,7 @@ dialog.pd::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(6px)}
 
   // menu grid + filters
   var cur='all';
-  function card(x){return '<button class="card pcard lift" type="button" data-pid="'+x.id+'"><div class="ph"><img src="img/'+x.id+'-sm.webp" alt="'+esc(x.name)+' '+esc(x.kind.toLowerCase())+' package" loading="lazy" width="600" height="600"><span class="tag" style="background:'+x.accent+'">'+esc(x.kind.toUpperCase())+'</span></div><div class="info"><h3>'+esc(x.name)+'</h3><span class="meta">'+esc([x.total,x.flavor].filter(Boolean).join(' · '))+'</span><div class="row"><span class="price">'+esc(x.price)+'</span><span class="mono" style="font-size:12px;color:var(--lime)">VIEW LABEL →</span></div></div></button>'}
+  function card(x){return '<button class="card pcard lift" type="button" data-pid="'+x.id+'"><div class="ph"><img src="img/'+x.id+'-sm.webp" alt="'+esc(x.name)+' '+esc(x.kind.toLowerCase())+' package" loading="lazy" width="600" height="600"><span class="tag" style="background:'+x.accent+'">'+esc(x.kind.toUpperCase())+'</span></div><div class="info"><h3>'+esc(x.name)+'</h3><span class="meta">'+esc([x.total,x.flavor].filter(Boolean).join(' · '))+'</span><div class="row"><span class="price">'+esc(x.price)+'</span><span class="mono" style="font-size:12px;color:var(--lime)">'+(x.label?'VIEW LABEL':'VIEW')+' →</span></div></div></button>'}
   function renderMenu(){
     $('filters').innerHTML=[['all','All']].concat(cats.map(function(c){return[c[0],c[1]]})).map(function(f){return '<button class="chip" type="button" data-f="'+f[0]+'" aria-pressed="'+(f[0]===cur)+'">'+esc(f[1])+'</button>'}).join('');
     $('pgrid').innerHTML=PD.filter(function(x){return cur==='all'||x.cat===cur}).map(card).join('');
