@@ -143,6 +143,41 @@ footer{border-top:1px solid #222226;background:#08080A}
 footer .wrap{padding-top:48px;padding-bottom:48px;display:flex;flex-direction:column;gap:28px}
 .legal{margin:0;max-width:900px;font-size:13px;line-height:1.7;color:var(--dim)}
 
+/* product photos */
+.drop{border:1px solid var(--line);cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.drop:hover{border-color:var(--lime)}
+.drop-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.drop:hover .drop-img{transform:scale(1.04)}
+.drop-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,0) 24%,rgba(11,11,12,0) 55%,rgba(11,11,12,.92) 100%)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.pcard{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:var(--ink);padding:0}
+.pcard .ph{position:relative;aspect-ratio:1/1;overflow:hidden;background:#0E0E10}
+.pcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.pcard:hover .ph img{transform:scale(1.06)}
+.pcard .tag{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:11px;font-weight:700;padding:5px 9px;border-radius:6px;color:var(--bg)}
+.pcard .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
+.pcard h3{margin:0;font-size:19px;font-weight:700;line-height:1.2}
+.pcard .meta{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.pcard .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.pick{padding:0;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.pick .art{height:auto;aspect-ratio:1/1;border-radius:0}
+.pick .art img{width:100%;height:100%;object-fit:cover}
+.pick .pi{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+dialog.pd{width:min(1100px,calc(100% - 24px));max-height:calc(100vh - 24px);padding:0;border:1px solid var(--line);border-radius:28px;background:#121214;color:var(--ink);overflow:auto}
+dialog.pd::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(6px)}
+.pd-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pd-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1}
+.pd-body{padding:40px 36px;display:flex;flex-direction:column;gap:16px;justify-content:center}
+.pd-body h2{font-size:clamp(40px,5vw,60px);line-height:.92}
+.pd-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pd-stats div{background:#1B1B1E;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pd-stats b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;color:var(--lime)}
+.pd-stats span{font-size:13px;color:#A3A3A8}
+.pd-label{grid-column:1/-1;padding:0 24px 24px}
+.pd-label img{width:100%;height:auto;border-radius:16px;display:block}
+.pd-x{position:absolute;top:14px;right:14px;z-index:2;background:rgba(11,11,12,.8)}
+@media(max-width:800px){.pd-in{grid-template-columns:1fr}.pd-body{padding:28px 22px}.pd-label{padding:0 12px 12px}}
+
 /* age gate */
 .gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
 .gate[hidden],.gate .box[hidden]{display:none}
@@ -223,21 +258,21 @@ footer .wrap{padding-top:48px;padding-bottom:48px;display:flex;flex-direction:co
       </div>
     </div>
     <div class="drop-col rv">
-      <article class="card drop">
-        <div class="glow" aria-hidden="true"></div>
-        <div style="position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <button class="card drop" type="button" data-pid="sour-mango-rings" aria-label="New drop: Sour Mango Rings, view product">
+        <img class="drop-img" src="img/sour-mango-rings.webp" alt="" width="1000" height="1000">
+        <div class="drop-shade" aria-hidden="true"></div>
+        <div style="position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%">
           <span class="badge" style="background:var(--vio);color:var(--bg)">NEW DROP</span>
-          <span class="mono" style="font-size:12px;color:var(--dim)">BATCH #RH-1216</span>
+          <span class="mono" style="font-size:12px;color:#D7D7D2">BATCH #RH-1216</span>
         </div>
-        <svg class="jar" aria-hidden="true" width="190" height="170" viewBox="0 0 190 170" fill="none"><rect x="40" y="24" width="110" height="130" rx="18" fill="#1B1B1E" stroke="#C6FF4A" stroke-width="3"/><rect x="56" y="8" width="78" height="22" rx="6" fill="#C6FF4A"/><circle cx="80" cy="80" r="14" fill="#A98BFF"/><circle cx="112" cy="72" r="11" fill="#FF8A4C"/><circle cx="104" cy="108" r="14" fill="#C6FF4A"/><circle cx="74" cy="118" r="9" fill="#FF8A4C"/></svg>
-        <div style="position:relative">
-          <h2 class="disp" style="font-size:40px;line-height:1">Sour Mango Rings</h2>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:12px;flex-wrap:wrap">
-            <span style="color:var(--mut);font-size:15px">Gummies · 20 ct · Sativa-style</span>
+        <div style="position:relative;width:100%;text-align:left">
+          <span class="disp" style="display:block;font-size:40px;line-height:1">Sour Mango Rings</span>
+          <span style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:12px;flex-wrap:wrap">
+            <span style="color:#D7D7D2;font-size:15px">Gummies · 100 mg · 20 ct</span>
             <span class="price" style="font-size:30px">$29</span>
-          </div>
+          </span>
         </div>
-      </article>
+      </button>
       <div class="mini">
         <div class="card"><b>COA</b><span>QR lab report on every product</span></div>
         <div class="card"><b>15 MIN</b><span>Order ahead, skip the line</span></div>
@@ -252,9 +287,18 @@ footer .wrap{padding-top:48px;padding-bottom:48px;display:flex;flex-direction:co
   <section class="sec" id="shop">
     <div class="head rv">
       <h2 class="disp">Shop the <span style="color:var(--lime)">house</span></h2>
-      <a href="#shop">Full menu (120+ items) →</a>
+      <a href="#menu">See every product →</a>
     </div>
     <div class="cats" id="cats"></div>
+  </section>
+
+  <section style="padding:72px 0 32px" id="menu">
+    <div class="head rv">
+      <h2 class="disp">The <span style="color:var(--org)">menu</span></h2>
+      <p class="mono" style="margin:0;font-size:13px;color:var(--dim)">TAP A PRODUCT FOR THE FULL LABEL</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filter the menu" id="filters" style="margin:0 0 24px"></div>
+    <div class="pgrid" id="pgrid"></div>
   </section>
 
   <section style="padding:72px 0" id="moments">
@@ -325,8 +369,29 @@ footer .wrap{padding-top:48px;padding-bottom:48px;display:flex;flex-direction:co
   </div>
 </footer>
 
+<dialog class="pd" id="pd" aria-labelledby="pdName">
+  <div class="pd-in">
+    <button class="icon-btn pd-x" type="button" id="pdClose" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="pd-media"><img id="pdImg" alt="" width="1000" height="1000"></div>
+    <div class="pd-body">
+      <p class="eyebrow" id="pdKind" style="color:var(--lime);margin:0"></p>
+      <h2 class="disp" id="pdName"></h2>
+      <p id="pdFlavor" style="margin:0;color:var(--mut);font-size:17px"></p>
+      <div class="pd-stats" id="pdStats"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <span class="price" id="pdPrice" style="font-size:40px"></span>
+        <button class="btn btn-lime" type="button" id="pdAdd">Add to cart</button>
+        <button class="btn btn-ghost" type="button" id="pdLabelBtn" aria-expanded="false">See full label</button>
+      </div>
+      <p class="mono" style="margin:0;font-size:12px;color:var(--dim)">Concept product. Sample label, price and lab data. 21+ with valid ID at pickup.</p>
+    </div>
+    <div class="pd-label" id="pdLabel" hidden><img id="pdLabelImg" alt="" loading="lazy"></div>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script type="application/json" id="pdata">[{"id": "sour-mango-rings", "name": "Sour Mango Rings", "kind": "Gummies", "flavor": "Sour Mango", "style": "Sativa-style", "accent": "#C6FF4A", "price": "$29", "count": "20 GUMMIES", "total": "100 mg", "per": "5 mg", "servings": "20", "net": "NET WT 80 g (2.8 oz)", "cat": "edibles", "label": true}, {"id": "nightcap-berry-chews", "name": "Nightcap Berry Chews", "kind": "Gummies", "flavor": "Blackberry", "style": "Indica-style", "accent": "#A98BFF", "price": "$32", "count": "20 CHEWS", "total": "100 mg", "per": "5 mg + 2 mg CBN", "servings": "20", "net": "NET WT 80 g (2.8 oz)", "cat": "edibles", "label": true}, {"id": "sea-salt-snap-bar", "name": "Sea Salt Snap Bar", "kind": "Dark chocolate", "flavor": "72% Dark · Sea Salt", "style": "Hybrid-style", "accent": "#FF8A4C", "price": "$26", "count": "10 PIECES", "total": "25 mg", "per": "2.5 mg", "servings": "10", "net": "NET WT 100 g (3.5 oz)", "cat": "edibles", "label": true}, {"id": "lime-rickey-fizz", "name": "Lime Rickey Fizz", "kind": "THC seltzer", "flavor": "Lime · Ginger", "style": "Social", "accent": "#C6FF4A", "price": "$22 / 4-pack", "count": "12 FL OZ CAN", "total": "5 mg", "per": "5 mg", "servings": "1", "net": "12 FL OZ (355 mL)", "cat": "drinks", "label": true}, {"id": "slow-sunday-drops", "name": "Slow Sunday Drops", "kind": "THC tincture", "flavor": "Blood Orange", "style": "Balanced", "accent": "#FF8A4C", "price": "$44", "count": "30 mL · 30 SERVINGS", "total": "300 mg", "per": "10 mg", "servings": "30", "net": "1 FL OZ (30 mL)", "cat": "tinctures", "label": true}, {"id": "daily-balance-oil", "name": "Daily Balance Oil", "kind": "CBD oil", "flavor": "Natural Mint", "style": "Full spectrum", "accent": "#A98BFF", "price": "$49", "count": "30 mL · 1500 mg CBD", "total": "1500 mg CBD", "per": "50 mg CBD", "servings": "30", "net": "1 FL OZ (30 mL)", "cat": "cbd", "label": true}, {"id": "menthol-cool-rub", "name": "Menthol Cool Rub", "kind": "CBD topical", "flavor": "Eucalyptus · Menthol", "style": "Cooling", "accent": "#C6FF4A", "price": "$38", "count": "2 FL OZ · 500 mg CBD", "total": "500 mg CBD", "per": "", "servings": "", "net": "2 FL OZ (59 mL)", "cat": "topicals", "label": true}, {"id": "neon-spoon-pipe", "name": "Neon Spoon Pipe", "kind": "Glass", "flavor": "Handblown borosilicate", "style": "Glass & gear", "accent": "#A98BFF", "price": "$34", "count": "4.5 IN", "total": "", "per": "", "servings": "", "net": "", "cat": "gear", "label": false}, {"id": "hibiscus-lull-seltzer", "name": "Hibiscus Lull Seltzer", "kind": "THC seltzer", "flavor": "Hibiscus · Berry", "style": "Unwind", "accent": "#A98BFF", "price": "$24 / 4-pack", "count": "12 FL OZ CAN", "total": "5 mg", "per": "5 mg", "servings": "1", "net": "12 FL OZ (355 mL)", "cat": "drinks", "label": true}, {"id": "blue-raz-sparks", "name": "Blue Raz Sparks", "kind": "Gummies", "flavor": "Blue Raspberry", "style": "Sativa-style", "accent": "#7FD8FF", "price": "$18", "count": "10 GUMMIES", "total": "50 mg", "per": "5 mg", "servings": "10", "net": "NET WT 40 g (1.4 oz)", "cat": "edibles", "label": true}, {"id": "cold-brew-lift", "name": "Cold Brew Lift", "kind": "THC cold brew", "flavor": "Black · Unsweetened", "style": "Daytime", "accent": "#C6FF4A", "price": "$7", "count": "8 FL OZ BOTTLE", "total": "5 mg", "per": "5 mg", "servings": "1", "net": "8 FL OZ (237 mL)", "cat": "drinks", "label": true}, {"id": "eucalyptus-soak-bombs", "name": "Eucalyptus Soak Bombs", "kind": "CBD bath", "flavor": "Eucalyptus · Mint", "style": "Cooldown", "accent": "#C6FF4A", "price": "$16", "count": "2 BATH BOMBS", "total": "100 mg CBD", "per": "", "servings": "", "net": "NET WT 340 g (12 oz)", "cat": "topicals", "label": true}, {"id": "rockhouse-grinder", "name": "Rockhouse Grinder", "kind": "Glass & gear", "flavor": "4-piece aluminum", "style": "Glass & gear", "accent": "#C6FF4A", "price": "$28", "count": "2.5 IN", "total": "", "per": "", "servings": "", "net": "", "cat": "gear", "label": false}]</script>
 <script>
 (function(){
   document.documentElement.classList.add('js');
@@ -350,34 +415,76 @@ footer .wrap{padding-top:48px;padding-bottom:48px;display:flex;flex-direction:co
   var m='';for(var r=0;r<2;r++)words.forEach(function(w){m+='<span>'+w[0]+'</span><span style="color:'+w[1]+'">✦</span>'});
   $('marq').innerHTML=m;
 
+  // product data
+  var PD=JSON.parse($('pdata').textContent),BY={};PD.forEach(function(x){BY[x.id]=x});
+  var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
   // categories
   var cats=[
-    ['Gummies & edibles','Chews, chocolates, hard candy','48 ITEMS','#C6FF4A','M7 4h10l3 7-8 9-8-9Z'],
-    ['THC drinks','Seltzers, sodas, shots','22 ITEMS','#A98BFF','M8 3h8l-1 18H9Z M8 8h8'],
-    ['Tinctures','Measured drops, many flavors','14 ITEMS','#FF8A4C','M10 3h4v5l2 2v11H8V10l2-2Z'],
-    ['CBD','Oils, softgels, pet-friendly picks','19 ITEMS','#F4F4F2','M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z'],
-    ['Topicals','Balms, rubs and bath soaks','11 ITEMS','#C6FF4A','M6 9h12v11H6Z M9 4h6v5H9Z'],
-    ['Glass & gear','Pipes, grinders, storage, lighters','30+ ITEMS','#A98BFF','M4 18l9-9 3 3-9 9H4Z M15 7l2-2 2 2-2 2']
+    ['edibles','Gummies & edibles','Chews, chocolates, hard candy','#C6FF4A','M7 4h10l3 7-8 9-8-9Z'],
+    ['drinks','THC drinks','Seltzers and cold brew','#A98BFF','M8 3h8l-1 18H9Z M8 8h8'],
+    ['tinctures','Tinctures','Measured drops, many flavors','#FF8A4C','M10 3h4v5l2 2v11H8V10l2-2Z'],
+    ['cbd','CBD','Oils and full-spectrum drops','#F4F4F2','M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z'],
+    ['topicals','Topicals','Balms, rubs and bath soaks','#C6FF4A','M6 9h12v11H6Z M9 4h6v5H9Z'],
+    ['gear','Glass & gear','Pipes, grinders and more','#A98BFF','M4 18l9-9 3 3-9 9H4Z M15 7l2-2 2 2-2 2']
   ];
-  $('cats').innerHTML=cats.map(function(c,i){return '<a class="card cat lift rv" href="#moments" style="transition-delay:'+(i%3)*80+'ms"><div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><span class="ic" style="background:'+c[3]+'"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+c[4]+'"/></svg></span><span class="mono" style="font-size:13px;color:var(--dim)">'+c[2]+'</span></div><div><h3 class="disp">'+c[0].replace('&','&amp;')+'</h3><p>'+c[1]+'</p></div></a>'}).join('');
+  var count=function(k){return PD.filter(function(x){return x.cat===k}).length};
+  $('cats').innerHTML=cats.map(function(c,i){var n=count(c[0]);return '<a class="card cat lift rv" href="#menu" data-cat="'+c[0]+'" style="transition-delay:'+(i%3)*80+'ms"><div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><span class="ic" style="background:'+c[3]+'"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+c[4]+'"/></svg></span><span class="mono" style="font-size:13px;color:var(--dim)">'+n+' ITEM'+(n===1?'':'S')+'</span></div><div><h3 class="disp">'+esc(c[1])+'</h3><p>'+c[2]+'</p></div></a>'}).join('');
+
+  // menu grid + filters
+  var cur='all';
+  function card(x){return '<button class="card pcard lift" type="button" data-pid="'+x.id+'"><div class="ph"><img src="img/'+x.id+'-sm.webp" alt="'+esc(x.name)+' '+esc(x.kind.toLowerCase())+' package" loading="lazy" width="600" height="600"><span class="tag" style="background:'+x.accent+'">'+esc(x.kind.toUpperCase())+'</span></div><div class="info"><h3>'+esc(x.name)+'</h3><span class="meta">'+esc([x.total,x.flavor].filter(Boolean).join(' · '))+'</span><div class="row"><span class="price">'+esc(x.price)+'</span><span class="mono" style="font-size:12px;color:var(--lime)">VIEW LABEL →</span></div></div></button>'}
+  function renderMenu(){
+    $('filters').innerHTML=[['all','All']].concat(cats.map(function(c){return[c[0],c[1]]})).map(function(f){return '<button class="chip" type="button" data-f="'+f[0]+'" aria-pressed="'+(f[0]===cur)+'">'+esc(f[1])+'</button>'}).join('');
+    $('pgrid').innerHTML=PD.filter(function(x){return cur==='all'||x.cat===cur}).map(card).join('');
+  }
+  $('filters').addEventListener('click',function(e){var b=e.target.closest('.chip');if(b){cur=b.dataset.f;renderMenu()}});
+  $('cats').addEventListener('click',function(e){var a=e.target.closest('[data-cat]');if(a){cur=a.dataset.cat;renderMenu()}});
+  renderMenu();
+
+  // product dialog
+  var pd=$('pd'),pdCur=null;
+  function openPD(id){
+    var x=BY[id];if(!x)return;pdCur=x;
+    $('pdImg').src='img/'+x.id+'.webp';$('pdImg').alt=x.name+' '+x.kind.toLowerCase()+' package';
+    $('pdKind').textContent='[ '+x.kind.toUpperCase()+' · '+x.style.toUpperCase()+' ]';
+    $('pdName').textContent=x.name;$('pdFlavor').textContent=x.flavor+(x.count?' · '+x.count:'');
+    $('pdPrice').textContent=x.price;
+    var st=[];
+    if(x.total)st.push([x.total,'per package']);
+    if(x.per&&x.servings!=='1')st.push([x.per,'per serving']);
+    if(x.servings&&x.servings!=='1')st.push([x.servings,'servings']);
+    if(x.net)st.push([x.net.replace('NET WT ',''),'net contents']);
+    $('pdStats').innerHTML=st.slice(0,4).map(function(s){return '<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>'}).join('');
+    $('pdLabel').hidden=true;$('pdLabelBtn').setAttribute('aria-expanded','false');$('pdLabelBtn').textContent='See full label';
+    $('pdLabelBtn').hidden=!x.label;
+    if(x.label){$('pdLabelImg').src='img/'+x.id+'-label.webp';$('pdLabelImg').alt='Full '+x.name+' label: nutrition facts, active ingredients, ingredients, directions and warnings'}
+    if(pd.showModal)pd.showModal();else pd.setAttribute('open','');
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-pid]');if(b&&!e.target.closest('.add')){e.preventDefault();openPD(b.dataset.pid)}});
+  $('pdClose').onclick=function(){pd.close()};
+  pd.addEventListener('click',function(e){if(e.target===pd)pd.close()});
+  $('pdLabelBtn').onclick=function(){var h=$('pdLabel').hidden;$('pdLabel').hidden=!h;this.setAttribute('aria-expanded',h);this.textContent=h?'Hide full label':'See full label';if(h)$('pdLabel').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})};
 
   // moments
   var M={
-    unwind:['Unwind','Low-key nights in. Mellow gummies, calm tinctures and something to sip.',[['GUMMIES · 20 CT','Nightcap Berry Chews','$32','#A98BFF'],['TINCTURE · 30 ML','Slow Sunday Drops','$44','#C6FF4A'],['DRINK · 4-PACK','Hibiscus Lull Seltzer','$24','#FF8A4C']]],
-    social:['Social','Hanging out, game night, backyard hangs. Easy to share.',[['DRINK · 4-PACK','Lime Rickey Fizz','$22','#C6FF4A'],['GUMMIES · 20 CT','Sour Mango Rings','$29','#FF8A4C'],['CHOCOLATE · BAR','Sea Salt Snap Bar','$26','#A98BFF']]],
-    creative:['Creative','Playlists, sketchbooks and long drives (as a passenger).',[['GUMMIES · 10 CT','Blue Raz Sparks','$18','#A98BFF'],['DRINK · SINGLE','Cold Brew Lift','$7','#C6FF4A'],['GLASS','Neon Spoon Pipe','$34','#FF8A4C']]],
-    recover:['After the gym','CBD-forward topicals and tinctures for the cooldown routine.',[['TOPICAL · 2 OZ','Menthol Cool Rub','$38','#C6FF4A'],['CBD · 30 ML','Daily Balance Oil','$49','#A98BFF'],['BATH · 2 PK','Eucalyptus Soak Bombs','$16','#FF8A4C']]]
+    unwind:['Unwind','Low-key nights in. Mellow gummies, calm drops and something to sip.',['nightcap-berry-chews','slow-sunday-drops','hibiscus-lull-seltzer']],
+    social:['Social','Hanging out, game night, backyard hangs. Easy to share.',['lime-rickey-fizz','sour-mango-rings','sea-salt-snap-bar']],
+    creative:['Creative','Playlists, sketchbooks and long drives (as a passenger).',['blue-raz-sparks','cold-brew-lift','neon-spoon-pipe']],
+    recover:['After the gym','CBD-forward topicals and oils for the cooldown routine.',['menthol-cool-rub','daily-balance-oil','eucalyptus-soak-bombs']]
   };
   var cart=0,toastT;
   function toast(t){var el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('show')},2200)}
+  function addCart(name){cart++;$('cartCount').textContent=cart;toast('Added '+name+' (demo cart)')}
+  $('pdAdd').onclick=function(){if(pdCur)addCart(pdCur.name)};
   function show(k){
     $('chips').querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
     $('blurb').textContent=M[k][1];
-    $('picks').innerHTML=M[k][2].map(function(p,i){return '<article class="card pick lift" style="animation-delay:'+i*70+'ms"><div class="art" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="'+p[3]+'" stroke-width="3"><rect x="14" y="10" width="36" height="46" rx="8"/><path d="M20 4h24"/><circle cx="32" cy="34" r="8"/></svg></div><span class="mono" style="font-size:12px;color:var(--dim)">'+p[0]+'</span><h3>'+p[1]+'</h3><div class="row"><span class="price">'+p[2]+'</span><button class="add" type="button" data-n="'+p[1]+'" aria-label="Add '+p[1]+' to cart"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></article>'}).join('');
+    $('picks').innerHTML=M[k][2].map(function(id,i){var p=BY[id];return '<article class="card pick lift" style="animation-delay:'+i*70+'ms" data-pid="'+p.id+'"><div class="art"><img src="img/'+p.id+'-sm.webp" alt="'+esc(p.name)+' package" loading="lazy" width="600" height="600"></div><div class="pi"><span class="mono" style="font-size:12px;color:var(--dim)">'+esc((p.kind+(p.count?' · '+p.count:'')).toUpperCase())+'</span><h3>'+esc(p.name)+'</h3><div class="row"><span class="price">'+esc(p.price)+'</span><button class="add" type="button" data-n="'+esc(p.name)+'" aria-label="Add '+esc(p.name)+' to cart"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div></article>'}).join('');
   }
   $('chips').innerHTML=Object.keys(M).map(function(k){return '<button class="chip" type="button" data-k="'+k+'" aria-pressed="false">'+M[k][0]+'</button>'}).join('');
   $('chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(b)show(b.dataset.k)});
-  $('picks').addEventListener('click',function(e){var b=e.target.closest('.add');if(!b)return;cart++;$('cartCount').textContent=cart;toast('Added '+b.dataset.n+' (demo cart)')});
+  $('picks').addEventListener('click',function(e){var b=e.target.closest('.add');if(!b)return;addCart(b.dataset.n)});
   show('unwind');
 
   // deals
