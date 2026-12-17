@@ -118,6 +118,15 @@ textarea:focus,input:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4
 .lbl2{display:block;font-size:12.5px;color:var(--mute);font-weight:600;margin:0 0 6px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .saved{font-size:12.5px;color:var(--ok);opacity:0;transition:opacity .3s}.saved.show{opacity:1}
+.pair{margin:4px 0 14px;padding:16px;border-radius:16px;border:1px solid #5d4a1d;background:radial-gradient(120% 140% at 0% 0%,rgba(227,183,90,.16),transparent 60%),#0a1226;display:flex;flex-direction:column;gap:8px;animation:rise .4s both}
+.pcode{font:700 34px/1.1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.14em;color:var(--gold2)}
+.pbar{height:5px;border-radius:9px;background:#18264a;overflow:hidden}.pbar div{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:100%;transition:width 1s linear}
+.small-m{font-size:12.5px;color:var(--mute)}
+.devs{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.dv{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:13px;border:1px solid var(--line);background:rgba(7,13,28,.5)}
+.dv .db{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(124,155,255,.12);color:var(--blue);flex:none}
+.dv .tx{flex:1;min-width:0}.dv b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dv span{font-size:12px;color:var(--mute)}
+.dv button{border:1px solid var(--line);background:none;color:var(--mute);border-radius:9px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}.dv button:hover{border-color:var(--bad);color:#ffb3b3}
 /* overlay */
 .ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(4,8,18,.75);backdrop-filter:blur(6px)}
 .ov .card{max-width:420px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
@@ -181,18 +190,17 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:6px 0 30px}
       <label class="lbl2" for="awayT">What visitors see when you're away</label>
       <textarea id="awayT" rows="4" maxlength="400"></textarea>
       <div class="row" style="margin-top:12px"><button class="btn gold" id="saveAway">Save message</button><span class="saved" id="savedA">Saved</span></div>
-      <div class="tip2"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>You show as online only while this page is open and the switch is on. If your PC sleeps or this window closes, chat switches to your away message within about a minute.</span></div>
+      <div class="tip2"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>You show as online while the switch is on and this page or the Studio HQ app is running. If your PC sleeps or both are closed, chat switches to your away message within about a minute.</span></div>
     </div>
-    <div class="card"><div class="ch"><h2><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2.5"/><path d="M8 21h8M12 18v3"/></svg>Open with Windows</h2><span class="chip gold">One-time setup</span></div>
+    <div class="card"><div class="ch"><h2><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2.5"/><path d="M8 21h8M12 18v3"/></svg>Desktop app</h2><span class="chip gold" id="devChip">Windows</span></div>
+      <p style="margin:0 0 14px;color:var(--soft);font-size:14px">The Studio HQ app sits by your clock, starts with Windows and pops up the moment someone messages you, even with this page closed.</p>
       <div class="steps">
-        <div class="step"><span class="n">1</span><span>Press <b>Start</b>, type <b>PowerShell</b> and open it (no admin needed).</span></div>
-        <div class="step"><span class="n">2</span><span>Paste this and press <b>Enter</b>. It adds Studio HQ to your startup apps and your desktop.</span></div>
+        <div class="step"><span class="n">1</span><span>Install <b>Studio HQ for Windows</b> and open it.</span></div>
+        <div class="step"><span class="n">2</span><span>Click <b>Link a computer</b> below and type the code into the app.</span></div>
       </div>
-      <div class="code" id="ps"><button class="btn copy" data-copy="ps"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button><span class="src">$b=@("$env:ProgramFiles\Google\Chrome\Application\chrome.exe","${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe","$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe","${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe")|Where-Object{Test-Path $_}|Select-Object -First 1
-$w=New-Object -ComObject WScript.Shell
-foreach($d in @([Environment]::GetFolderPath('Startup'),[Environment]::GetFolderPath('Desktop'))){$s=$w.CreateShortcut("$d\Studio HQ.lnk");$s.TargetPath=$b;$s.Arguments='--app=https://portal.flowstate13.com/admin/hq';$s.Description='Flowstate13 Studio HQ';$s.Save()}
-"Studio HQ will now open when Windows starts."</span></div>
-      <div class="tip2"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>It opens in its own window using Chrome. Sign in to the portal in Chrome once and you'll stay signed in for 60 days. To undo, delete "Studio HQ" from your Startup folder (Win+R, type <b>shell:startup</b>).</span></div>
+      <div class="pair" id="pairBox" hidden><span class="lbl2">Your code</span><div class="pcode" id="pcode">----</div><div class="pbar"><div id="pbar"></div></div><span class="small-m" id="pleft">Expires in 10:00</span></div>
+      <div class="row"><button class="btn gold" id="pairBtn"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Link a computer</button></div>
+      <div class="devs" id="linked"></div>
     </div>
     <div class="card"><div class="ch"><h2><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Your own visits</h2></div>
       <p style="margin:0 0 14px;color:var(--soft);font-size:14px">Keep your own browsing out of the numbers. Do this once on each device and browser you use.</p>
@@ -376,6 +384,24 @@ foreach($d in @([Environment]::GetFolderPath('Startup'),[Environment]::GetFolder
     const w = new Worker(URL.createObjectURL(new Blob(["let n=0;setInterval(()=>{n++;postMessage(n)},4000)"], { type: "text/javascript" })));
     w.onmessage = (e) => { tick(); if (e.data % 15 === 0) stats(); };
   } catch (e) { setInterval(tick, 4000); setInterval(stats, 60000); }
+
+  // ---------- desktop app pairing ----------
+  let pairT = 0;
+  const pcIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
+  function renderDevs(list) {
+    $("devChip").textContent = list.length ? list.length + " linked" : "Windows";
+    $("linked").innerHTML = list.map((d) => `<div class="dv"><span class="db">${pcIcon}</span><span class="tx"><b>${esc(d.name)}</b><span>Last seen ${ago(d.last_seen) === "now" ? "just now" : ago(d.last_seen) + " ago"}</span></span><button data-rm="${d.id}">Unlink</button></div>`).join("");
+  }
+  $("linked").addEventListener("click", async (e) => { const b = e.target.closest("[data-rm]"); if (!b) return; b.textContent = "Unlinking\u2026"; const r = await api("/admin/api/devices", { remove: b.dataset.rm }).catch(() => null); if (r) renderDevs(r.devices); });
+  $("pairBtn").addEventListener("click", async () => {
+    const r = await api("/admin/api/pair", {}).catch(() => null); if (!r) return;
+    renderDevs(r.devices); $("pairBox").hidden = false; $("pcode").textContent = r.code; clearInterval(pairT);
+    const total = r.exp - Date.now();
+    const step = () => { const left = Math.max(0, r.exp - Date.now()); $("pbar").style.width = (left / total) * 100 + "%"; $("pleft").textContent = left ? `Expires in ${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, "0")}` : "Expired. Click Link a computer for a new code."; if (!left) { clearInterval(pairT); $("pcode").style.opacity = .35; } };
+    $("pcode").style.opacity = 1; step(); pairT = setInterval(step, 1000);
+  });
+  const devPoll = () => api("/admin/api/devices", {}).then((r) => { renderDevs(r.devices); if (r.devices.length && !$("pairBox").hidden && $("pcode").style.opacity !== "0.35") { const n = r.devices.at(-1); if (Date.now() - new Date(n.created_at) < 15000) { clearInterval(pairT); $("pairBox").hidden = true; } } }).catch(() => {});
+  devPoll(); setInterval(devPoll, 15000);
 
   // ---------- controls ----------
   $("avail").addEventListener("click", async () => { const r = await api("/admin/api/settings", { available: state.available ? "0" : "1" }).catch(() => null); if (r) { state = { ...state, ...r }; renderState(); renderPane(); } });
