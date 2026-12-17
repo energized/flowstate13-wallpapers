@@ -1,5 +1,6 @@
 /* Flowstate13 site helper: privacy-friendly visit counter + live chat bubble.
-   No cookies. No names, IP addresses or personal details are collected. */
+   No cookies and no IP addresses. Chat asks for a first name (and an email only if the visitor chooses to leave one);
+   chats and anything in them are deleted 30 days after the last message. */
 (function () {
   if (window.__f13w) return; window.__f13w = 1;
   var script = document.currentScript; if (!script) return;
@@ -37,6 +38,7 @@
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     rocket: '<path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2-.1-2.9a2.1 2.1 0 0 0-2.9-.1z"/><path d="M12 15 9 12a15 15 0 0 1 9-9c1 3-1 7-6 12z"/><path d="M9 12H5l2-4h5M12 15v4l4-2v-5"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>',
     lock: '<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
   };
   function ic(n, s) { return '<svg width="' + (s || 20) + '" height="' + (s || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + "</svg>"; }
@@ -80,6 +82,13 @@
     '.sd{flex:none;width:46px;height:46px;border-radius:14px;border:0;cursor:pointer;display:grid;place-items:center;background:var(--gold);color:#1a1204;transition:transform .2s,background .2s,opacity .2s}.sd:hover{transform:translateY(-1px);background:var(--gold2)}.sd:disabled{opacity:.45;cursor:default;transform:none}' +
     '.fine{display:flex;gap:6px;align-items:center;justify-content:center;margin:0;padding:0 14px 12px;font-size:11.5px;color:#7d89b8;text-align:center}.fine svg{flex:none}' +
     '.err{align-self:center;font-size:12.5px;color:#ffc2c2;background:rgba(255,125,125,.1);border:1px solid rgba(255,125,125,.35);padding:6px 12px;border-radius:10px}' +
+    '.nmw{padding:10px 12px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.nmw label{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.02em}' +
+    '.nmw+form{border-top:0;padding-top:8px}' +
+    'input.in{width:100%;height:44px;padding:0 14px;border-radius:13px;border:1px solid rgba(160,175,255,.3);background:#080c20;color:var(--ink);font:inherit;font-size:14.5px;transition:border-color .2s,box-shadow .2s}input.in:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,179,71,.15)}input.in::placeholder{color:#7d89b8}input.in.bad{border-color:#ff7d7d;box-shadow:0 0 0 4px rgba(255,125,125,.15)}' +
+    '.fb{margin-top:4px;padding:16px;border-radius:18px;border:1px solid rgba(255,179,71,.38);background:linear-gradient(180deg,rgba(255,179,71,.11),rgba(255,179,71,.03));display:flex;flex-direction:column;gap:10px;animation:rise .35s both}' +
+    '.fb h4{margin:0;display:flex;gap:9px;align-items:center;font:700 16px "Bricolage Grotesque",Manrope,system-ui,sans-serif}.fb h4 svg{color:var(--gold)}.fb p{margin:0;font-size:14px;color:var(--soft)}' +
+    '.fbf{display:flex;gap:8px}.fbf button{flex:none;height:44px;padding:0 16px;border-radius:13px;border:0;cursor:pointer;background:var(--gold);color:#1a1204;font:700 14px Manrope,system-ui,sans-serif;transition:transform .2s,background .2s,opacity .2s}.fbf button:hover{transform:translateY(-1px);background:var(--gold2)}.fbf button:disabled{opacity:.5;cursor:default;transform:none}' +
+    '.fb .acts{flex-direction:row}.fb .acts a{flex:1;padding:9px 10px;font-size:13px}.fbok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)}.fbok svg{flex:none;color:var(--ok);margin-top:2px}' +
     '[hidden]{display:none!important}' +
     '.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:12px 18px;border-radius:14px;background:#0c1126;color:var(--ink);border:1px solid var(--line2);font-size:14px;box-shadow:0 20px 40px -14px #000;animation:rise .4s both}' +
     '@media(max-width:520px){.fab{right:16px;bottom:16px;width:58px;height:58px}.panel{left:10px;right:10px;width:auto;bottom:86px;height:min(70vh,560px);border-radius:22px}.tease{right:16px;bottom:88px}}' +
@@ -90,19 +99,27 @@
     '<section class="panel" role="dialog" aria-modal="false" aria-label="Chat with Flowstate13">' +
     '<header><div class="mk">' + MARK + '</div><div><b>Flowstate13</b><div class="st"><i></i><span>Checking…</span></div></div><button class="x" aria-label="Close chat">' + ic("x", 18) + '</button></header>' +
     '<div class="body" aria-live="polite"><div class="hi"><div class="m o">Hi! Have a question about a website, pricing or your project? Send a message and I\'ll reply right here.</div></div><div class="list"></div>' +
+    '<div class="fb" hidden><h4>' + ic("clock", 19) + '<span class="fbh">Sorry for the wait</span></h4><div class="fbin"><p>I\'m tied up for a moment. Leave your email and I\'ll get back to you soon, usually the same day.</p>' +
+    '<form class="fbf" novalidate><input class="in fe" type="email" maxlength="120" placeholder="you@email.com" aria-label="Your email" autocomplete="email"><button type="submit">Send</button></form></div>' +
+    '<div class="fbok" hidden>' + ic("check", 20) + '<span class="fbt"></span></div>' +
+    '<div class="acts"><a class="p" href="' + startHref + '">' + ic("rocket", 16) + 'Start a project</a><a class="g" href="mailto:support@flowstate13.com">' + ic("mail", 16) + 'Email me</a></div></div>' +
     '<div class="away" hidden><h4>' + ic("clock", 19) + 'I\'m away right now</h4><p class="aw"></p><div class="acts"><a class="p" href="' + startHref + '">' + ic("rocket", 17) + 'Start a project</a><a class="g" href="mailto:support@flowstate13.com">' + ic("mail", 17) + 'support@flowstate13.com</a></div></div></div>' +
-    '<form><textarea rows="1" maxlength="1000" placeholder="Type your message…" aria-label="Your message"></textarea><button class="sd" type="submit" aria-label="Send message" disabled>' + ic("send", 20) + '</button></form>' +
+    '<div class="nmw" hidden><label for="f13nm">Your first name</label><input id="f13nm" class="in nm" maxlength="40" autocomplete="given-name" placeholder="So I know who I\'m talking to"></div>' +
+    '<form class="mf"><textarea rows="1" maxlength="1000" placeholder="Type your message…" aria-label="Your message"></textarea><button class="sd" type="submit" aria-label="Send message" disabled>' + ic("send", 20) + '</button></form>' +
     '<p class="fine">' + ic("lock", 12) + 'Please don\'t share passwords or card numbers. Chats are deleted after 30 days.</p>' +
     '</section>' +
     '<button class="fab" aria-label="Open chat" aria-expanded="false"><span class="i1">' + ic("chat", 27) + '</span><span class="i2">' + ic("x", 24) + '</span><span class="dot"></span></button>' +
     '</div>';
 
   function q(s) { return sh.querySelector(s); }
-  var W = q(".w"), fab = q(".fab"), panel = q(".panel"), list = q(".list"), body = q(".body"), away = q(".away"), aw = q(".aw"), form = q("form"), ta = q("textarea"), sd = q(".sd"), st = q(".st"), stt = q(".st span"), dot = q(".dot"), tease = q(".tease"), fine = q(".fine");
+  var W = q(".w"), fab = q(".fab"), panel = q(".panel"), list = q(".list"), body = q(".body"), away = q(".away"), aw = q(".aw"), form = q("form.mf"), ta = q("textarea"), sd = q(".sd"), st = q(".st"), stt = q(".st span"), dot = q(".dot"), tease = q(".tease"), fine = q(".fine");
   // put icons inside fab spans as svg roots for animation targeting
   var i1 = q(".i1"), i2 = q(".i2"); i1.firstChild.setAttribute("class", "i1"); i2.firstChild.setAttribute("class", "i2");
   fab.insertBefore(i1.firstChild, i1); fab.insertBefore(i2.firstChild, i2); i1.remove(); i2.remove();
 
+  var nmw = q(".nmw"), nm = q(".nm"), fb = q(".fb"), fbin = q(".fbin"), fbok = q(".fbok"), fbt = q(".fbt"), fbh = q(".fbh"), fbf = q(".fbf"), fe = q(".fe");
+  nm.value = LS.getItem("f13_n") || "";
+  var waitSince = 0, emailed = "", FALLBACK_MS = 120000;
   var cid = LS.getItem("f13_c") || "", last = 0, seen = {}, online = null, awayText = "", isOpen = false, unread = 0, timer = 0, sending = false, badge = null;
 
   function fmt(iso) { try { return new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } }
@@ -113,8 +130,11 @@
       var b = document.createElement("div"); b.className = "m " + (m.who === "v" ? "v" : "o"); b.textContent = m.body;
       var t = document.createElement("div"); t.className = "t " + (m.who === "v" ? "v" : "o"); t.textContent = (m.who === "v" ? "You" : "Flowstate13") + " · " + fmt(m.at);
       list.appendChild(b); list.appendChild(t);
-      if (m.who === "o") newOwner++;
+      if (m.who === "o") { newOwner++; waitSince = 0; }
+      else if (!waitSince) { var ts = Date.parse(m.at); waitSince = isNaN(ts) ? Date.now() : Math.min(ts, Date.now()); }
+      var em = m.who === "v" && /^You can reach me at (\S+@\S+)$/.exec(m.body); if (em) emailed = em[1];
     });
+    checkWait();
     if (ms && ms.length) body.scrollTop = body.scrollHeight;
     return newOwner;
   }
@@ -124,6 +144,24 @@
     if (badge) { if (n > 0) badge.textContent = n > 9 ? "9+" : String(n); else { badge.remove(); badge = null; } }
     fab.setAttribute("aria-label", n > 0 ? "Open chat, " + n + " new message" + (n > 1 ? "s" : "") : "Open chat");
   }
+  function checkWait() {
+    var show = !!cid && waitSince > 0 && (!!emailed || Date.now() - waitSince >= FALLBACK_MS);
+    if (show && fb.hidden) { fb.hidden = false; body.scrollTop = body.scrollHeight; }
+    if (!show) fb.hidden = true;
+    fbin.hidden = !!emailed; fbok.hidden = !emailed;
+    if (emailed) { fbh.textContent = "Got it, thanks" + (nm.value ? ", " + nm.value : "") + "!"; fbt.textContent = "I'll get back to you at " + emailed + ". You can close this window."; }
+  }
+  setInterval(function () { if (cid && waitSince) checkWait(); }, 5000);
+  fbf.addEventListener("submit", function (e) {
+    e.preventDefault(); var v = fe.value.trim(); var btn = fbf.querySelector("button");
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) { fe.classList.add("bad"); fe.focus(); return; }
+    fe.classList.remove("bad"); btn.disabled = true;
+    post("/hq/email", { s: sid, p: path, c: cid, a: last, e: v, x: quiet ? 1 : 0 }).then(function (r) {
+      if (r.ok) { add(r.m); emailed = v.toLowerCase(); checkWait(); }
+      else { fe.classList.add("bad"); }
+    }).catch(function () { fe.classList.add("bad"); }).then(function () { btn.disabled = false; });
+  });
+  fe.addEventListener("input", function () { fe.classList.remove("bad"); });
   function render() {
     var known = online !== null;
     st.className = "st" + (!known ? "" : online ? " on" : " off");
@@ -131,12 +169,13 @@
     dot.className = "dot" + (online ? " on" : "");
     away.hidden = !known || online; aw.textContent = awayText;
     form.hidden = known && !online; fine.hidden = known && !online;
-    sd.disabled = sending || !ta.value.trim() || !online;
+    nmw.hidden = !!cid || (known && !online);
+    sd.disabled = sending || !ta.value.trim() || !online || (!cid && !nm.value.trim());
     if (known && !online) body.scrollTop = body.scrollHeight;
   }
   function handle(r) {
     if (!r) return;
-    if (r.gone) { cid = ""; LS.removeItem("f13_c"); }
+    if (r.gone) { cid = ""; LS.removeItem("f13_c"); waitSince = 0; emailed = ""; }
     if (typeof r.on === "boolean") { online = r.on; awayText = r.away || awayText; }
     var n = add(r.m);
     if (n && !isOpen) setBadge(unread + n);
@@ -152,7 +191,7 @@
 
   function open(v) {
     isOpen = v; W.classList.toggle("open", v); fab.setAttribute("aria-expanded", String(v)); tease.hidden = true;
-    if (v) { SS.setItem("f13_t", "1"); setBadge(0); ping(); setTimeout(function () { body.scrollTop = body.scrollHeight; if (online && window.innerWidth > 520) ta.focus(); }, 200); }
+    if (v) { SS.setItem("f13_t", "1"); setBadge(0); ping(); setTimeout(function () { body.scrollTop = body.scrollHeight; if (online && window.innerWidth > 520) (!cid && !nm.value ? nm : ta).focus(); }, 200); }
     else schedule();
   }
   fab.addEventListener("click", function () { open(!isOpen); });
@@ -162,13 +201,18 @@
 
   function grow() { ta.style.height = "auto"; ta.style.height = Math.min(120, ta.scrollHeight + 2) + "px"; render(); }
   ta.addEventListener("input", grow);
+  nm.addEventListener("input", function () { nm.classList.remove("bad"); render(); });
+  nm.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ta.focus(); } });
   ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit")); } });
   form.addEventListener("submit", function (e) {
     e.preventDefault(); var text = ta.value.trim(); if (!text || sending) return;
+    var name = nm.value.replace(/\s+/g, " ").trim();
+    if (!cid && !name) { nm.classList.add("bad"); nm.focus(); return; }
     sending = true; render();
-    post("/hq/send", { s: sid, p: path, c: cid, a: last, b: text, x: quiet ? 1 : 0 }).then(function (r) {
-      if (r.c) { cid = r.c; LS.setItem("f13_c", cid); ta.value = ""; grow(); add(r.m); }
+    post("/hq/send", { s: sid, p: path, c: cid, a: last, b: text, nm: cid ? "" : name, x: quiet ? 1 : 0 }).then(function (r) {
+      if (r.c) { if (!cid) LS.setItem("f13_n", name); cid = r.c; LS.setItem("f13_c", cid); ta.value = ""; grow(); add(r.m); }
       else if (r.error === "away") { online = false; awayText = r.away || awayText; }
+      else if (r.error === "name") { cid = ""; LS.removeItem("f13_c"); nm.classList.add("bad"); nm.focus(); }
       else { var er = document.createElement("div"); er.className = "err"; er.textContent = r.error === "slow" ? "Slow down a little and try again in a minute." : "That didn't send. Please try again."; list.appendChild(er); setTimeout(function () { er.remove(); }, 5000); }
     }).catch(function () {
       var er = document.createElement("div"); er.className = "err"; er.textContent = "No connection. Please try again."; list.appendChild(er); setTimeout(function () { er.remove(); }, 5000);
